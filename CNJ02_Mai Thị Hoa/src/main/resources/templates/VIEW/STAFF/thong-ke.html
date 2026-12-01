@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <title>
+   Thống k&ecirc;
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+body {
+    margin:0;
+    background:#fff7fa;
+    color:#172033;
+    font-family:"Segoe UI",Arial,sans-serif
+}
+.staff-main {
+    margin-left:250px;
+    padding:28px;
+    min-height:100vh
+}
+.staff-top {
+    background:#fff;
+    border:1px solid #fbcfe8;
+    border-radius:16px;
+    padding:20px 24px;
+    margin-bottom:20px;
+    box-shadow:0 3px 14px rgba(225,29,72,.06)
+}
+.staff-top h1 {
+    font-size:25px;
+    font-weight:800;
+    margin:0
+}
+.staff-top p {
+    margin:5px 0 0;
+    color:#64748b
+}
+.stat-card,.panel {
+    background:#fff;
+    border:1px solid #fbcfe8;
+    border-radius:16px;
+    box-shadow:0 3px 14px rgba(225,29,72,.05)
+}
+.stat-card {
+    padding:18px;
+    height:100%
+}
+.stat-label {
+    color:#64748b
+}
+.stat-num {
+    font-size:30px;
+    font-weight:800;
+    color:#be123c;
+    margin-top:5px
+}
+.panel {
+    padding:20px;
+    margin-top:20px
+}
+.panel-title {
+    font-size:17px;
+    font-weight:800;
+    color:#9f1239;
+    margin-bottom:15px
+}
+.table thead th {
+    background:#fff1f5;
+    color:#9f1239;
+    border-bottom:1px solid #fbcfe8
+}
+.badge-status {
+    display:inline-block;
+    padding:7px 10px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    background:#fff7ed;
+    color:#c2410c
+}
+.status-ok {
+    background:#ecfdf5;
+    color:#047857
+}
+.status-info {
+    background:#eff6ff;
+    color:#1d4ed8
+}
+.status-no {
+    background:#fef2f2;
+    color:#b91c1c
+}
+.btn-pink {
+    background:#e11d5b;
+    color:#fff;
+    border:0;
+    border-radius:9px;
+    padding:9px 14px;
+    font-weight:700;
+    text-decoration:none
+}
+.btn-pink:hover {
+    background:#be123c;
+    color:#fff
+}
+.info-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 24px
+}
+.info-item {
+    padding:11px 0;
+    border-bottom:1px dashed #fbcfe8
+}
+.info-item label {
+    display:block;
+    color:#64748b;
+    font-size:12px;
+    margin-bottom:4px
+}
+.photo {
+    width:170px;
+    height:210px;
+    object-fit:cover;
+    border:2px solid #f9a8d4;
+    border-radius:12px;
+    background:#fff7fb
+}
+.file-row,.major-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    border:1px solid #fbcfe8;
+    background:#fff7fb;
+    border-radius:11px;
+    padding:12px 14px;
+    margin:8px 0
+}
+.timeline {
+    border-left:3px solid #fbcfe8;
+    padding-left:20px
+}
+.timeline-item {
+    margin-bottom:18px
+}
+.alert {
+    border-radius:10px
+}
+@media(max-width:900px) {
+    .staff-main {
+        margin-left:0;
+        padding:15px
+    }
+    .info-grid {
+        grid-template-columns:1fr
+    }
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="staff-main">
+   <div class="staff-top">
+    <h1>
+     Thống k&ecirc; tuyển sinh
+    </h1>
+    <p>
+     Số liệu &dstrok;ược &dstrok;ọc trực tiếp từ c&aacute;c bảng nghiệp vụ trong MySQL.
+    </p>
+   </div>
+   <div class="row g-3">
+    <div class="col-md-4">
+     <div class="stat-card">
+      <div class="stat-label">
+       Tổng hồ sơ
+      </div>
+      <div class="stat-num" th:text="${hoso}">
+       0
+      </div>
+     </div>
+    </div>
+    <div class="col-md-4">
+     <div class="stat-card">
+      <div class="stat-label">
+       Tỷ lệ tr&uacute;ng tuyển
+      </div>
+      <div class="stat-num" th:text="${admissionRate+'%'}">
+       0%
+      </div>
+     </div>
+    </div>
+    <div class="col-md-4">
+     <div class="stat-card">
+      <div class="stat-label">
+       N&abreve;m &dstrok;ang tuyển sinh
+      </div>
+      <div class="stat-num" th:text="${currentRecruitmentYear}">
+       2026
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-title">
+     Hoạt &dstrok;ộng tuyển sinh theo n&abreve;m
+    </div>
+    <div class="table-responsive">
+     <table class="table align-middle">
+      <thead>
+       <tr>
+        <th>
+         N&abreve;m
+        </th>
+        <th>
+         Trạng th&aacute;i
+        </th>
+        <th>
+         Chỉ ti&ecirc;u
+        </th>
+        <th>
+         Hồ sơ
+        </th>
+        <th>
+         &Dstrok;&atilde; x&eacute;t
+        </th>
+        <th>
+         Tr&uacute;ng tuyển
+        </th>
+        <th>
+         Tỷ lệ
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x:${yearStats}">
+        <td th:text="${x.nam_hoc}">
+        </td>
+        <td th:text="${x.trang_thai}">
+        </td>
+        <td th:text="${x.chi_tieu}">
+        </td>
+        <td th:text="${x.ho_so}">
+        </td>
+        <td th:text="${x.da_xet}">
+        </td>
+        <td th:text="${x.trung_tuyen}">
+        </td>
+        <td th:text="${x.ty_le+'%'}">
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-title">
+     Ph&acirc;n t&iacute;ch ng&agrave;nh theo từng khoa
+    </div>
+    <div class="major-row" style="display:block" th:each="f:${facultySections}">
+     <div style="font-weight:800;color:#9f1239" th:text="${f.khoa}">
+     </div>
+     <div style="color:#64748b;margin:5px 0 12px" th:text="${'Chỉ ti&ecirc;u: '+f.chi_tieu+' &bull; Hồ sơ: '+f.ho_so+' &bull; Tr&uacute;ng tuyển: '+f.trung_tuyen+' &bull; Tỷ lệ: '+f.ty_le_trung_tuyen+'%'}">
+     </div>
+     <div style="padding:9px 0;border-top:1px dashed #fbcfe8" th:each="x:${f.majors}">
+      <strong th:text="${x.ma_nganh+' &ndash; '+x.ten_nganh}">
+      </strong>
+      <span style="float:right" th:text="${'Hồ sơ '+x.ho_so+' &bull; Tr&uacute;ng '+x.da_duyet+' &bull; '+x.ty_le+'%'}">
+      </span>
+     </div>
+    </div>
+   </div>
+  </main>
+ </body>
+</html>
+

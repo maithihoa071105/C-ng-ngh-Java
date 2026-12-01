@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   HỆ THỐNG QUẢN L&Yacute; HỒ SƠ X&Eacute;T TUYỂN &amp; CHỈ TI&Ecirc;U TUYỂN SINH
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+:root {
+    --primary-pink: #e11d48;
+    --pink-light: #fff1f2;
+    --pink-subtle: #ffe4e6;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --bg-main: #f8fafc;
+    --sidebar-width: 240px;
+}
+body {
+    background-color: var(--bg-main);
+    font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+    color: var(--text-dark);
+    font-size: 0.875rem;
+}
+/* Topbar & Sidebar */
+.top-navbar {
+    height: 60px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    padding: 0 20px;
+}
+.brand-title {
+    color: var(--primary-pink);
+    font-weight: 700;
+    font-size: 0.85rem;
+    line-height: 1.2;
+}
+.sidebar {
+    width: var(--sidebar-width);
+    position: fixed;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    overflow-y: auto;
+    padding: 15px 10px;
+}
+.nav-section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #94a3b8;
+    margin: 15px 10px 5px;
+    text-transform: uppercase;
+}
+.sidebar .nav-link {
+    color: var(--text-dark);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+.sidebar .nav-link:hover {
+    background-color: #f1f5f9;
+}
+.sidebar .nav-link.active {
+    background-color: #fce7f3;
+    color: var(--primary-pink);
+    font-weight: 600;
+}
+.sidebar .nav-link i {
+    width: 18px;
+    text-align: center;
+}
+.main-content {
+    margin-top: 60px;
+    margin-left: var(--sidebar-width);
+    padding: 24px;
+}
+/* Cards Style */
+.card-custom {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+/* Banner Chào Mừng Hiện Đại */
+.welcome-card {
+    background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fecdd3 100%);
+    border-radius: 14px;
+    padding: 22px 28px;
+    border: 1px solid #fecdd3;
+    position: relative;
+    overflow: hidden;
+}
+.welcome-bg-icon {
+    position: absolute;
+    right: 20px;
+    bottom: -15px;
+    font-size: 8rem;
+    color: rgba(225, 29, 72, 0.08);
+    pointer-events: none;
+}
+/* Stat Card */
+.stat-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+/* Timeline */
+.timeline-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+.step-num.active {
+    background: #22c55e;
+    color: white;
+}
+.btn-pink {
+    background-color: var(--primary-pink);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 600;
+}
+.btn-pink:hover {
+    background-color: #be123c;
+    color: white;
+}
+.tab-content-panel {
+    display: none;
+}
+.tab-content-panel.active {
+    display: block;
+}
+  </style>
+ </head>
+ <body>
+  <!-- Top Navbar -->
+  <div class="top-navbar d-flex align-items-center justify-content-between">
+   <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-light border-0 p-1">
+     <i class="fa-solid fa-bars fs-5 text-secondary">
+     </i>
+    </button>
+    <div class="d-flex align-items-center gap-2">
+     <i class="fa-solid fa-graduation-cap fs-3 text-danger">
+     </i>
+     <div class="brand-title">
+      HỆ THỐNG QUẢN L&Yacute;
+      <br/>
+      HỒ SƠ X&Eacute;T TUYỂN &amp; CHỈ TI&Ecirc;U TUYỂN SINH
+     </div>
+    </div>
+   </div>
+   <div class="d-flex align-items-center gap-3">
+    <div class="position-relative">
+     <i class="fa-regular fa-bell fs-5 text-secondary">
+     </i>
+     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;" th:if="${unreadNotifications &gt; 0}" th:text="${unreadNotifications}">
+      0
+     </span>
+    </div>
+    <div class="dropdown">
+     <div class="d-flex align-items-center gap-2" data-bs-toggle="dropdown" style="cursor: pointer;">
+      <div class="bg-danger-subtle text-danger rounded-circle p-2 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+       <i class="fa-solid fa-user">
+       </i>
+      </div>
+      <!-- LẤY THÔNG TIN USER TỪ SESSION CHUYỂN QUA -->
+      <div class="lh-sm">
+       <div class="fw-bold" style="font-size: 0.85rem;" th:text="${'Xin ch&agrave;o, ' + (user != null ? user.username : 'Kh&aacute;ch')}">
+        Xin ch&agrave;o, Nguyễn V&abreve;n A
+       </div>
+       <div class="text-muted" style="font-size: 0.75rem;" th:text="${user != null ? (user.roleId == 3 ? 'Th&iacute; sinh' : (user.roleId == 2 ? 'C&aacute;n bộ x&eacute;t tuyển' : 'Quản trị vi&ecirc;n')) : 'Kh&aacute;ch'}">
+        Th&iacute; sinh
+       </div>
+      </div>
+      <i class="fa-solid fa-chevron-down text-muted ms-1" style="font-size: 0.75rem;">
+      </i>
+     </div>
+     <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+      <li>
+       <a class="dropdown-item" th:href="@{/profile}">
+        <i class="fa-regular fa-id-card me-2">
+        </i>
+        Th&ocirc;ng tin t&agrave;i khoản
+       </a>
+      </li>
+      <li>
+       <a class="dropdown-item" th:href="@{/change-password}">
+        <i class="fa-solid fa-key me-2">
+        </i>
+        &Dstrok;ổi mật khẩu
+       </a>
+      </li>
+      <li>
+       <hr class="dropdown-divider"/>
+      </li>
+      <!-- ĐƯỜNG DẪN ĐĂNG XUẤT -->
+      <li>
+       <a class="dropdown-item text-danger" th:href="@{/logout}">
+        <i class="fa-solid fa-right-from-bracket me-2">
+        </i>
+        &Dstrok;&abreve;ng xuất
+       </a>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </div>
+  <!-- Sidebar -->
+  <div th:replace="~{VIEW/COMMON/user-shell :: sidebar}">
+  </div>
+  <!-- Main Content -->
+  <div class="main-content">
+   <div class="tab-content-panel active" id="tab-trangchu">
+    <h5 class="fw-bold mb-3">
+     TRANG CHỦ
+    </h5>
+    <!-- Banner Chào Mừng Sang Trọng -->
+    <div class="welcome-card mb-3">
+     <i class="fa-solid fa-school welcome-bg-icon">
+     </i>
+     <div class="row align-items-center">
+      <div class="col-md-9">
+       <div class="badge bg-danger mb-2 px-2 py-1" style="font-size: 0.7rem; font-weight: 500;">
+        KỲ TUYỂN SINH 2026
+       </div>
+       <h5 class="fw-bold text-dark mb-1">
+        Ch&agrave;o mừng
+        <span class="text-danger" th:text="${user != null ? user.username : ''}">
+         Bạn
+        </span>
+        &dstrok;ến với Hệ thống X&eacute;t tuyển Trực tuyến
+       </h5>
+       <p class="text-secondary small m-0">
+        Nơi hỗ trợ th&iacute; sinh &dstrok;&abreve;ng k&yacute; nguyện vọng, nộp hồ sơ x&eacute;t tuyển học bạ v&agrave; theo d&otilde;i kết quả nhanh ch&oacute;ng, ch&iacute;nh x&aacute;c.
+       </p>
+      </div>
+     </div>
+    </div>
+    <!-- Thống kê 4 ô -->
+    <div class="row g-3 mb-3">
+     <div class="col-md-3">
+      <div class="stat-card d-flex align-items-center gap-3">
+       <div class="stat-icon bg-primary-subtle text-primary">
+        <i class="fa-solid fa-folder-open">
+        </i>
+       </div>
+       <div>
+        <div class="text-muted small fw-semibold" style="font-size: 0.72rem;">
+         HỒ SƠ &Dstrok;&Atilde; &Dstrok;&Abreve;NG K&Yacute;
+        </div>
+        <div class="d-flex align-items-baseline gap-2">
+         <span class="fs-4 fw-bold" th:text="${hoSoTotal}">
+          0
+         </span>
+         <a class="text-primary text-decoration-none small" href="javascript:void(0)" onclick="switchTab('hoso')" style="font-size: 0.72rem;">
+          Chi tiết &rarr;
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="col-md-3">
+      <div class="stat-card d-flex align-items-center gap-3">
+       <div class="stat-icon bg-warning-subtle text-warning">
+        <i class="fa-regular fa-clock">
+        </i>
+       </div>
+       <div>
+        <div class="text-muted small fw-semibold" style="font-size: 0.72rem;">
+         HỒ SƠ &Dstrok;ANG XỬ L&Yacute;
+        </div>
+        <div class="d-flex align-items-baseline gap-2">
+         <span class="fs-4 fw-bold" th:text="${hoSoProcessing}">
+          0
+         </span>
+         <a class="text-primary text-decoration-none small" href="javascript:void(0)" onclick="switchTab('theodoi')" style="font-size: 0.72rem;">
+          Chi tiết &rarr;
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="col-md-3">
+      <div class="stat-card d-flex align-items-center gap-3">
+       <div class="stat-icon bg-success-subtle text-success">
+        <i class="fa-solid fa-circle-check">
+        </i>
+       </div>
+       <div>
+        <div class="text-muted small fw-semibold" style="font-size: 0.72rem;">
+         HỒ SƠ &Dstrok;&Atilde; DUYỆT
+        </div>
+        <div class="d-flex align-items-baseline gap-2">
+         <span class="fs-4 fw-bold" th:text="${hoSoApproved}">
+          0
+         </span>
+         <a class="text-primary text-decoration-none small" href="javascript:void(0)" onclick="switchTab('ketqua')" style="font-size: 0.72rem;">
+          Chi tiết &rarr;
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="col-md-3">
+      <div class="stat-card d-flex align-items-center gap-3">
+       <div class="stat-icon bg-danger-subtle text-danger">
+        <i class="fa-solid fa-circle-xmark">
+        </i>
+       </div>
+       <div>
+        <div class="text-muted small fw-semibold" style="font-size: 0.72rem;">
+         HỒ SƠ KH&Ocirc;NG &Dstrok;ẠT
+        </div>
+        <div class="d-flex align-items-baseline gap-2">
+         <span class="fs-4 fw-bold" th:text="${hoSoFailed}">
+          0
+         </span>
+         <a class="text-primary text-decoration-none small" href="javascript:void(0)" onclick="switchTab('ketqua')" style="font-size: 0.72rem;">
+          Chi tiết &rarr;
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Bố cục lưới cân đối 8 - 4 -->
+    <div class="row g-3">
+     <!-- Cột trái 8 -->
+     <div class="col-md-8">
+      <!-- Hàng 1: Thông báo & Tiến trình -->
+      <div class="row g-3 mb-3">
+       <div class="col-md-6">
+        <div class="card-custom h-100">
+         <h6 class="fw-bold text-danger mb-3" style="font-size: 0.85rem;">
+          <i class="fa-solid fa-bullhorn me-1">
+          </i>
+          TH&Ocirc;NG B&Aacute;O MỚI NHẤT
+         </h6>
+         <ul class="list-unstyled mb-0" style="font-size: 0.8rem;">
+          <li class="d-flex justify-content-between mb-2 pb-1 border-bottom border-light">
+           <span class="text-truncate" style="max-width: 170px;">
+            &bull; Lịch x&eacute;t tuyển học bạ &dstrok;ợt 1
+           </span>
+           <span class="text-muted">
+            20/05/2026
+           </span>
+          </li>
+          <li class="d-flex justify-content-between mb-2 pb-1 border-bottom border-light">
+           <span class="text-truncate" style="max-width: 170px;">
+            &bull; Hướng dẫn nộp hồ sơ online
+           </span>
+           <span class="text-muted">
+            15/05/2026
+           </span>
+          </li>
+          <li class="d-flex justify-content-between mb-2 pb-1 border-bottom border-light">
+           <span class="text-truncate" style="max-width: 170px;">
+            &bull; Kết quả x&eacute;t tuyển sớm
+           </span>
+           <span class="text-muted">
+            10/05/2026
+           </span>
+          </li>
+          <li class="d-flex justify-content-between mb-1">
+           <span class="text-truncate" style="max-width: 170px;">
+            &bull; Cập nhật chỉ ti&ecirc;u n&abreve;m 2026
+           </span>
+           <span class="text-muted">
+            08/05/2026
+           </span>
+          </li>
+         </ul>
+         <div class="mt-2 text-end">
+          <a class="text-primary text-decoration-none fw-semibold small" style="font-size: 0.75rem;" th:href="@{/thong-bao}">
+           Xem tất cả &rarr;
+          </a>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-6">
+        <div class="card-custom h-100">
+         <h6 class="fw-bold text-danger mb-3" style="font-size: 0.85rem;">
+          <i class="fa-solid fa-diagram-project me-1">
+          </i>
+          TIẾN TR&Igrave;NH HỒ SƠ
+         </h6>
+         <div class="timeline-step">
+          <div class="step-num active">
+           <i class="fa-solid fa-check">
+           </i>
+          </div>
+          <div class="flex-grow-1 d-flex justify-content-between">
+           <span class="fw-semibold small">
+            &Dstrok;&atilde; nộp hồ sơ
+           </span>
+           <span class="text-muted" style="font-size: 0.7rem;">
+            20/05 10:15
+           </span>
+          </div>
+         </div>
+         <div class="timeline-step">
+          <div class="step-num bg-danger text-white">
+           2
+          </div>
+          <div class="flex-grow-1 d-flex justify-content-between">
+           <span class="fw-semibold small">
+            &Dstrok;ang xử l&yacute;
+           </span>
+           <span class="text-muted" style="font-size: 0.7rem;">
+            20/05 10:30
+           </span>
+          </div>
+         </div>
+         <div class="timeline-step">
+          <div class="step-num">
+           3
+          </div>
+          <span class="text-muted small">
+           &Dstrok;&atilde; duyệt hồ sơ
+          </span>
+         </div>
+         <div class="timeline-step">
+          <div class="step-num">
+           4
+          </div>
+          <span class="text-muted small">
+           &Dstrok;ang x&eacute;t tuyển
+          </span>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Hàng 2: Bảng tra cứu phương thức xét tuyển -->
+      <div class="card-custom">
+       <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold text-danger m-0" style="font-size: 0.85rem;">
+         <i class="fa-solid fa-list-check me-1">
+         </i>
+         C&Aacute;C &Dstrok;ỢT X&Eacute;T TUYỂN &Dstrok;ANG MỞ
+        </h6>
+        <span class="badge bg-success-subtle text-success border border-success-subtle">
+         &Dstrok;ang nhận hồ sơ
+        </span>
+       </div>
+       <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" style="font-size: 0.8rem;">
+         <thead class="table-light">
+          <tr>
+           <th>
+            M&atilde; &dstrok;ợt
+           </th>
+           <th>
+            T&ecirc;n &dstrok;ợt x&eacute;t tuyển
+           </th>
+           <th>
+            H&igrave;nh thức
+           </th>
+           <th>
+            Hạn nộp
+           </th>
+           <th>
+            Trạng th&aacute;i
+           </th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <td class="fw-bold text-danger">
+            D1-2026
+           </td>
+           <td>
+            X&eacute;t tuyển Học bạ THPT &Dstrok;ợt 1
+           </td>
+           <td>
+            X&eacute;t &dstrok;iểm 3 học kỳ
+           </td>
+           <td>
+            25/05/2026
+           </td>
+           <td>
+            <span class="badge bg-danger">
+             &Dstrok;ang mở
+            </span>
+           </td>
+          </tr>
+          <tr>
+           <td class="fw-bold text-danger">
+            D2-2026
+           </td>
+           <td>
+            X&eacute;t &dstrok;iểm thi &Dstrok;GNL 2026
+           </td>
+           <td>
+            &Dstrok;iểm thi &Dstrok;GNL
+           </td>
+           <td>
+            15/06/2026
+           </td>
+           <td>
+            <span class="badge bg-secondary">
+             Sắp mở
+            </span>
+           </td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+     </div>
+     <!-- Cột phải 4 -->
+     <div class="col-md-4">
+      <div class="card-custom mb-3">
+       <h6 class="fw-bold text-danger mb-3" style="font-size: 0.85rem;">
+        <i class="fa-solid fa-chart-pie me-1">
+        </i>
+        TH&Ocirc;NG TIN CHUNG
+       </h6>
+       <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">
+         N&abreve;m tuyển sinh
+        </span>
+        <span class="fw-bold">
+         2026
+        </span>
+       </div>
+       <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">
+         Tổng chỉ ti&ecirc;u
+        </span>
+        <span class="fw-bold" th:text="${totalChiTieu}">
+         0
+        </span>
+       </div>
+       <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">
+         &Dstrok;&atilde; tuyển
+        </span>
+        <span class="fw-bold text-success" th:text="${daTuyen}">
+         0
+        </span>
+       </div>
+       <div class="d-flex justify-content-between mb-3">
+        <span class="text-muted">
+         C&ograve;n lại
+        </span>
+        <span class="fw-bold text-danger" th:text="${conLai}">
+         0
+        </span>
+       </div>
+       <button class="btn btn-pink w-100 py-2 fs-7">
+        Xem chi tiết chỉ ti&ecirc;u
+       </button>
+      </div>
+      <div class="card-custom mb-3">
+       <h6 class="fw-bold text-danger mb-3" style="font-size: 0.85rem;">
+        <i class="fa-regular fa-calendar-days me-1">
+        </i>
+        LỊCH C&Ocirc;NG VIỆC
+       </h6>
+       <div class="d-flex gap-3 mb-2 align-items-center">
+        <div class="text-center p-1 rounded bg-danger-subtle text-danger" style="width: 40px;">
+         <div class="fw-bold fs-6">
+          25
+         </div>
+         <div style="font-size: 0.55rem;">
+          TH&Aacute;NG 5
+         </div>
+        </div>
+        <div>
+         <div class="fw-semibold small">
+          Hạn cuối nộp hồ sơ x&eacute;t tuyển
+         </div>
+         <div class="text-muted" style="font-size: 0.7rem;">
+          25/05/2026
+         </div>
+        </div>
+       </div>
+       <div class="d-flex gap-3 mb-2 align-items-center">
+        <div class="text-center p-1 rounded bg-danger-subtle text-danger" style="width: 40px;">
+         <div class="fw-bold fs-6">
+          05
+         </div>
+         <div style="font-size: 0.55rem;">
+          TH&Aacute;NG 6
+         </div>
+        </div>
+        <div>
+         <div class="fw-semibold small">
+          C&ocirc;ng bố &dstrok;iểm chuẩn &dstrok;ợt 1
+         </div>
+         <div class="text-muted" style="font-size: 0.7rem;">
+          05/06/2026
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Hotline Support Block -->
+      <div class="card-custom bg-danger-subtle border-0 d-flex align-items-center gap-3 p-3">
+       <i class="fa-solid fa-headset fs-3 text-danger">
+       </i>
+       <div>
+        <div class="fw-bold text-danger" style="font-size: 0.8rem;">
+         Hỗ trợ tuyển sinh 24/7
+        </div>
+        <div class="text-muted" style="font-size: 0.72rem;">
+         Hotline: 1900 xxxx (8h00 - 17h00)
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Sub Tabs Placeholder -->
+   <div class="tab-content-panel" id="tab-hoso">
+    <div class="card p-4 border-0 shadow-sm">
+     <h6 class="fw-bold">
+      Quản L&yacute; Hồ Sơ Của T&ocirc;i
+     </h6>
+    </div>
+   </div>
+   <div class="tab-content-panel" id="tab-dangky">
+    <div class="card p-4 border-0 shadow-sm">
+     <h6 class="fw-bold">
+      &Dstrok;&abreve;ng K&yacute; X&eacute;t Tuyển Trực Tuyến
+     </h6>
+    </div>
+   </div>
+   <div class="tab-content-panel" id="tab-theodoi">
+    <div class="card p-4 border-0 shadow-sm">
+     <h6 class="fw-bold">
+      Theo D&otilde;i Tiến Tr&igrave;nh Hồ Sơ
+     </h6>
+    </div>
+   </div>
+   <div class="tab-content-panel" id="tab-ketqua">
+    <div class="card p-4 border-0 shadow-sm">
+     <h6 class="fw-bold">
+      Tra Cứu Kết Quả X&eacute;t Tuyển
+     </h6>
+    </div>
+   </div>
+   <div class="tab-content-panel" id="tab-thongbao">
+    <div class="card p-4 border-0 shadow-sm">
+     <h6 class="fw-bold">
+      Tất Cả Th&ocirc;ng B&aacute;o
+     </h6>
+    </div>
+   </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   function switchTab(tabId, el) {
+            document.querySelectorAll('.tab-content-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => link.classList.remove('active'));
+
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            // Highlight sidebar item nếu tìm thấy
+            if (el) {
+                el.classList.add('active');
+            } else {
+                const activeLink = document.querySelector(`.sidebar .nav-link[onclick*="'${tabId}'"]`);
+                if (activeLink) activeLink.classList.add('active');
+            }
+        }
+  </script>
+ </body>
+</html>
+

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Theo d&otilde;i hồ sơ
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" th:href="@{/css/user-portal.css}"/>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/user-shell :: topbar}">
+  </div>
+  <div th:replace="~{VIEW/COMMON/user-shell :: sidebar}">
+  </div>
+  <main class="main-content">
+   <div class="page-card">
+    <div class="page-head">
+     <div>
+      <h2>
+       <i class="fa-regular fa-compass me-2" style="color:#e11d48">
+       </i>
+       Theo d&otilde;i hồ sơ
+      </h2>
+      <p>
+       Theo d&otilde;i trạng th&aacute;i xử l&yacute; hồ sơ theo từng bước
+      </p>
+     </div>
+    </div>
+    <div class="page-body">
+     <div class="alert alert-success" th:if="${success}">
+      <i class="fa-solid fa-circle-check me-2">
+      </i>
+      <span th:text="${success}">
+      </span>
+     </div>
+     <div class="alert alert-danger" th:if="${error}">
+      <i class="fa-solid fa-circle-exclamation me-2">
+      </i>
+      <span th:text="${error}">
+      </span>
+     </div>
+     <div class="empty" th:if="${#lists.isEmpty(applications)}">
+      <i class="fa-regular fa-folder-open fa-3x mb-3" style="color:#f9a8d4">
+      </i>
+      <h5>
+       Chưa c&oacute; hồ sơ
+      </h5>
+      <p>
+       Bạn chưa nộp hồ sơ x&eacute;t tuyển n&agrave;o.
+      </p>
+      <a class="btn-pink text-decoration-none" th:href="@{/dang-ky-xet-tuyen}">
+       &Dstrok;&abreve;ng k&yacute; x&eacute;t tuyển
+      </a>
+     </div>
+     <div class="border rounded-3 p-3 mb-4" style="border-color:#fbcfe8!important" th:each="a:${applications}">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+       <div>
+        <h5 class="mb-1">
+         M&atilde; hồ sơ:
+         <span style="color:#e11d48" th:text="${'HS'+a['ho_so_id']}">
+         </span>
+        </h5>
+        <div class="small-muted">
+         <span th:text="${a['ma_phuong_thuc']}">
+         </span>
+         -
+         <span th:text="${a['ten_phuong_thuc']}">
+         </span>
+         &middot; Ng&agrave;y nộp:
+         <span th:text="${a['ngay_nop']}">
+         </span>
+        </div>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <span class="badge-status" th:classappend="${a['trang_thai']=='DA_DUYET'?' status-ok':(a['trang_thai']=='KHONG_DUYET'?' status-no':(a['trang_thai']=='TIEP_NHAN' or a['trang_thai']=='DANG_XU_LY'?' status-info':' status-wait'))}" th:text="${a['trang_thai']=='DA_DUYET'?'&Dstrok;&Atilde; DUYỆT':(a['trang_thai']=='KHONG_DUYET'?'KH&Ocirc;NG &Dstrok;ƯỢC DUYỆT':(a['trang_thai']=='TIEP_NHAN'?'&Dstrok;&Atilde; TIẾP NHẬN':(a['trang_thai']=='DANG_XU_LY'?'&Dstrok;ANG XỬ L&Yacute;':'&Dstrok;ANG CHỜ XỬ L&Yacute;')))}">
+         &Dstrok;ANG CHỜ XỬ L&Yacute;
+        </span>
+        <a class="btn btn-sm btn-outline-danger" th:href="@{'/theo-doi-ho-so/' + ${a['ho_so_id']}}">
+         <i class="fa-regular fa-eye me-1">
+         </i>
+         Xem chi tiết
+        </a>
+        <form class="d-inline" method="post" onsubmit="return confirm('Bạn c&oacute; chắc muốn hủy hồ sơ n&agrave;y?');" th:action="@{'/theo-doi-ho-so/' + ${a['ho_so_id']} + '/huy'}" th:if="${a['trang_thai']=='CHO_DUYET' or a['trang_thai']=='TIEP_NHAN' or a['trang_thai']=='DANG_XU_LY'}">
+         <button class="btn btn-sm btn-outline-secondary" type="submit">
+          <i class="fa-solid fa-ban me-1">
+          </i>
+          Hủy hồ sơ
+         </button>
+        </form>
+       </div>
+      </div>
+      <div class="row g-3">
+       <div class="col-lg-7">
+        <div class="section-title">
+         Nguyện vọng
+        </div>
+        <div class="major-card mb-2" th:each="n:${a['aspirations']}">
+         <b th:text="${'NV'+n.thu_tu_nguyen_vong}">
+         </b>
+         &middot;
+         <span th:text="${n.ma_nganh+' - '+n.ten_nganh}">
+         </span>
+         <span class="float-end small-muted" th:text="${n.trang_thai}">
+         </span>
+        </div>
+        <div class="small-muted mt-2">
+         <i class="fa-regular fa-file me-1">
+         </i>
+         <span th:text="${a['documents']}">
+         </span>
+         minh chứng &dstrok;&atilde; nộp
+        </div>
+       </div>
+      </div>
+      <div class="alert alert-light border mt-3 mb-0" th:if="${a['ghi_chu'] != null and a['ghi_chu'] != ''}">
+       <b>
+        Ghi ch&uacute;:
+       </b>
+       <span th:text="${a['ghi_chu']}">
+       </span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+ </body>
+</html>
+

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Nguyện vọng
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+  <style>
+body {
+    background:#fff7fa;
+    color:#263044
+}
+.main {
+    margin-left:250px;
+    padding:28px;
+    max-width:1500px
+}
+.panel {
+    background:#fff;
+    border:1px solid #f5c2d8;
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 7px 22px rgba(190,24,93,.06)
+}
+.hero {
+    background:linear-gradient(135deg,#fff,#fff0f6)
+}
+.grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px
+}
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:6px
+}
+.field input,.field select {
+    padding:10px;
+    border:1px solid #e5b5ca;
+    border-radius:9px
+}
+.hint {
+    color:#64748b;
+    font-size:13px
+}
+.btn {
+    border:0;
+    border-radius:9px;
+    padding:9px 13px;
+    text-decoration:none
+}
+.primary {
+    background:#e11d5b;
+    color:#fff
+}
+.edit {
+    background:#fff1f7;
+    color:#be185d
+}
+.danger {
+    background:#fee2e2;
+    color:#b91c1c
+}
+table {
+    width:100%;
+    border-collapse:collapse
+}
+th,td {
+    padding:12px;
+    border-bottom:1px solid #f3d9e4;
+    text-align:left
+}
+th {
+    background:#fff0f5;
+    color:#9f1239
+}
+.actions {
+    display:flex;
+    gap:6px
+}
+@media(max-width:1000px) {
+    .main {
+        margin-left:0
+    }
+    .grid {
+        grid-template-columns:1fr 1fr
+    }
+}
+@media(max-width:600px) {
+    .grid {
+        grid-template-columns:1fr
+    }
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="top" style="margin:-28px -28px 24px">
+    <div>
+     <h1>
+      ⭐ Quản l&yacute; nguyện vọng
+     </h1>
+    </div>
+    <div>
+     👤
+     <b th:text="${session.currentUser.username}">
+      canbo
+     </b>
+    </div>
+   </header>
+   <div class="alert alert-success" th:if="${param.success}">
+    &checkmark; &Dstrok;&atilde; cập nhật MySQL.
+   </div>
+   <section class="panel hero">
+    <h2 th:text="${form.id == null ? '➕ Th&ecirc;m nguyện vọng' : '✏️ Sửa nguyện vọng'}">
+     Th&ecirc;m
+    </h2>
+    <form action="/admin/nguyen-vong/save" class="grid" method="post">
+     <input name="nguyenVongId" th:value="${form.id}" type="hidden"/>
+     <div class="field">
+      <label>
+       Hồ sơ ID *
+      </label>
+      <input name="hoSoId" required="" th:value="${form.hoSoId}" type="number"/>
+     </div>
+     <div class="field">
+      <label>
+       Ng&agrave;nh *
+      </label>
+      <select name="nganhId" required="">
+       <option value="">
+        -- Chọn ng&agrave;nh --
+       </option>
+       <option th:each="x:${majors}" th:selected="${form.nganhId == x.nganh_id}" th:text="${x.ma_nganh+' - '+x.ten_nganh}" th:value="${x.nganh_id}">
+       </option>
+      </select>
+     </div>
+     <div class="field">
+      <label>
+       Thứ tự
+      </label>
+      <select name="thuTuNguyenVong">
+       <option th:selected="${form.order == 1}" value="1">
+        NV1
+       </option>
+       <option th:selected="${form.order == 2}" value="2">
+        NV2
+       </option>
+       <option th:selected="${form.order == 3}" value="3">
+        NV3
+       </option>
+      </select>
+     </div>
+     <div class="field">
+      <label>
+       Trạng th&aacute;i
+      </label>
+      <select name="trangThai">
+       <option th:selected="${form.status == 'CHO_XET'}" value="CHO_XET">
+        Chờ x&eacute;t
+       </option>
+       <option th:selected="${form.status == 'DA_XET'}" value="DA_XET">
+        &Dstrok;&atilde; x&eacute;t
+       </option>
+       <option th:selected="${form.status == 'DA_DUYET'}" value="DA_DUYET">
+        &Dstrok;&atilde; duyệt
+       </option>
+       <option th:selected="${form.status == 'TRUNG_TUYEN'}" value="TRUNG_TUYEN">
+        Tr&uacute;ng tuyển
+       </option>
+       <option th:selected="${form.status == 'KHONG_DUYET'}" value="KHONG_DUYET">
+        Kh&ocirc;ng duyệt
+       </option>
+      </select>
+     </div>
+     <div class="full">
+      <button class="btn primary">
+       💾
+       <span th:text="${form.id == null ? 'Th&ecirc;m' : 'Lưu'}">
+        Lưu
+       </span>
+      </button>
+      <a class="btn edit" href="/admin/nguyen-vong" th:if="${form.id != null}">
+       &larrhk; Hủy
+      </a>
+     </div>
+    </form>
+   </section>
+   <section class="panel">
+    <h2>
+     Danh s&aacute;ch nguyện vọng
+    </h2>
+    <div style="overflow:auto">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         STT
+        </th>
+        <th>
+         Hồ sơ
+        </th>
+        <th>
+         Th&iacute; sinh
+        </th>
+        <th>
+         NV
+        </th>
+        <th>
+         Ng&agrave;nh
+        </th>
+        <th>
+         Trạng th&aacute;i
+        </th>
+        <th>
+         Thao t&aacute;c
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,iter:${items}">
+        <td th:text="${iter.index+1}">
+         1
+        </td>
+        <td>
+         <b th:text="${'HS'+x.hoSoId}">
+          HS1
+         </b>
+        </td>
+        <td th:text="${x.ho_ten}">
+         Th&iacute; sinh
+        </td>
+        <td th:text="${'NV'+x.thuTuNguyenVong}">
+         NV1
+        </td>
+        <td>
+         <b th:text="${x.ma_nganh}">
+          CNTT
+         </b>
+         <br/>
+         <span class="hint" th:text="${x.ten_nganh}">
+          C&ocirc;ng nghệ th&ocirc;ng tin
+         </span>
+        </td>
+        <td th:text="${x.trangThai}">
+         CHO_XET
+        </td>
+        <td>
+         <div class="actions">
+          <a class="btn edit" th:href="@{'/admin/nguyen-vong/edit/'+${x.nguyenVongId}}">
+           ✏️ Sửa
+          </a>
+          <form method="post" onsubmit="return confirm('X&oacute;a nguyện vọng n&agrave;y?')" th:action="@{'/admin/nguyen-vong/delete/'+${x.nguyenVongId}}">
+           <button class="btn danger">
+            🗑 X&oacute;a
+           </button>
+          </form>
+         </div>
+        </td>
+       </tr>
+       <tr th:if="${#lists.isEmpty(items)}">
+        <td class="hint" colspan="7" style="text-align:center;padding:30px">
+         Chưa c&oacute; nguyện vọng.
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

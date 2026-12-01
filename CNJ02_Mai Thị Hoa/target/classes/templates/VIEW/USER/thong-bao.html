@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Th&ocirc;ng b&aacute;o
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" th:href="@{/css/user-portal.css}"/>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/user-shell :: topbar}">
+  </div>
+  <div th:replace="~{VIEW/COMMON/user-shell :: sidebar}">
+  </div>
+  <main class="main-content">
+   <div class="page-card">
+    <div class="page-head">
+     <div>
+      <h2>
+       <i class="fa-regular fa-bell me-2" style="color:#e11d48">
+       </i>
+       Th&ocirc;ng b&aacute;o
+      </h2>
+      <p>
+       Th&ocirc;ng tin mới nhất từ hệ thống tuyển sinh
+      </p>
+     </div>
+     <span class="badge rounded-pill" style="background:#fff;color:#be123c;padding:9px 13px">
+      Chưa &dstrok;ọc:
+      <b th:text="${unread}">
+       0
+      </b>
+     </span>
+    </div>
+    <div class="page-body">
+     <div class="empty" th:if="${#lists.isEmpty(notifications)}">
+      <i class="fa-regular fa-bell-slash fa-3x mb-3" style="color:#f9a8d4">
+      </i>
+      <h5>
+       Chưa c&oacute; th&ocirc;ng b&aacute;o
+      </h5>
+     </div>
+     <div class="notification" th:classappend="${n.da_doc==0 or n.da_doc==false}?' unread':''" th:each="n:${notifications}">
+      <div class="d-flex justify-content-between gap-3">
+       <div>
+        <h5>
+         <i class="fa-solid fa-bullhorn me-2" style="color:#e11d48">
+         </i>
+         <span th:text="${n.tieu_de}">
+         </span>
+        </h5>
+        <div class="small-muted mb-2" th:text="${n.ngay_tao}">
+        </div>
+        <div th:text="${n.noi_dung}">
+        </div>
+       </div>
+       <div th:if="${n.da_doc==0 or n.da_doc==false}">
+        <form method="post" th:action="@{'/thong-bao/read/'+${n.thong_bao_id}}">
+         <button class="btn btn-sm btn-outline-danger" type="submit">
+          &Dstrok;&aacute;nh dấu &dstrok;&atilde; &dstrok;ọc
+         </button>
+        </form>
+       </div>
+       <div class="small-muted" th:unless="${n.da_doc==0 or n.da_doc==false}">
+        <i class="fa-solid fa-check-double text-success">
+        </i>
+        &Dstrok;&atilde; &dstrok;ọc
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+ </body>
+</html>
+

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Nguyện vọng
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" th:href="@{/css/user-portal.css}"/>
+  <style>
+.nv {
+    border:1px solid #fbcfe8;
+    border-radius:14px;
+    padding:18px;
+    background:#fff;
+    margin-bottom:10px
+}
+.rank {
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:#fce7f3;
+    color:#be123c;
+    font-weight:800;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/user-shell :: topbar}">
+  </div>
+  <div th:replace="~{VIEW/COMMON/user-shell :: sidebar}">
+  </div>
+  <main class="main-content">
+   <div class="page-card">
+    <div class="page-head">
+     <div>
+      <h2>
+       <i class="fa-solid fa-heart me-2" style="color:#e11d48">
+       </i>
+       Nguyện vọng &dstrok;&abreve;ng k&yacute;
+      </h2>
+      <p>
+       Danh s&aacute;ch nguyện vọng &dstrok;ược lưu trực tiếp từ hồ sơ x&eacute;t tuyển
+      </p>
+     </div>
+     <a class="btn-pink text-decoration-none" th:href="@{/dang-ky-xet-tuyen}">
+      Cập nhật hồ sơ
+     </a>
+    </div>
+    <div class="page-body">
+     <div class="alert alert-success" th:if="${success}" th:text="${success}">
+     </div>
+     <div class="alert alert-danger" th:if="${error}" th:text="${error}">
+     </div>
+     <div class="nv d-flex align-items-center justify-content-between gap-3" th:each="n:${items}">
+      <div class="d-flex align-items-center gap-3">
+       <span class="rank" th:text="${n.thu_tu_nguyen_vong}">
+        1
+       </span>
+       <div>
+        <div class="small text-secondary">
+         Hồ sơ
+         <b th:text="${'HS'+n.ho_so_id}">
+         </b>
+        </div>
+        <h5 class="mb-1" th:text="${n.ma_nganh+' - '+n.ten_nganh}">
+        </h5>
+        <div class="small text-secondary">
+         Trạng th&aacute;i hồ sơ:
+         <span th:text="${n.ho_so_trang_thai}">
+         </span>
+        </div>
+       </div>
+      </div>
+      <span class="badge-status status-wait" th:text="${n.trang_thai}">
+      </span>
+     </div>
+     <div class="text-secondary" th:if="${#lists.isEmpty(items)}">
+      Bạn chưa &dstrok;&abreve;ng k&yacute; nguyện vọng n&agrave;o.
+     </div>
+    </div>
+   </div>
+  </main>
+ </body>
+</html>
+

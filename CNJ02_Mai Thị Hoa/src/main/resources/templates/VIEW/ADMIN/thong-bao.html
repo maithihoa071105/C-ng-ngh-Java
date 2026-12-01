@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Th&ocirc;ng b&aacute;o hệ thống
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-pages.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-shared.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+  <style>
+.hint {
+    color:#64748b;
+    font-size:13px
+}
+.hero {
+    background:linear-gradient(135deg,#fff,#fff0f6);
+    border:1px solid #f9c7dc;
+    border-radius:18px;
+    padding:22px
+}
+.edit {
+    background:#fff1f7;
+    color:#be185d
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="top">
+    <div>
+     <h1>
+      Th&ocirc;ng b&aacute;o hệ thống
+     </h1>
+     <p class="hint">
+      Admin tạo/sửa/x&oacute;a th&ocirc;ng b&aacute;o; sinh vi&ecirc;n nh&igrave;n thấy ngay ở trang Th&ocirc;ng b&aacute;o.
+     </p>
+    </div>
+    <div>
+     👤
+     <b th:text="${session.currentUser.username}">
+      admin
+     </b>
+    </div>
+   </header>
+   <section class="content">
+    <div class="notice" th:if="${param.success}">
+     &checkmark; Th&ocirc;ng b&aacute;o &dstrok;&atilde; &dstrok;ược lưu v&agrave;o MySQL.
+    </div>
+    <div class="panel hero">
+     <div class="toolbar">
+      <div>
+       <h2 th:text="${form.id == null ? '📢 Tạo th&ocirc;ng b&aacute;o mới' : '✏️ Sửa th&ocirc;ng b&aacute;o'}">
+        Tạo th&ocirc;ng b&aacute;o
+       </h2>
+       <span class="hint">
+        Nội dung sẽ &dstrok;ược &dstrok;ồng bộ sang cổng sinh vi&ecirc;n.
+       </span>
+      </div>
+      <a class="btn muted" href="/admin/thong-bao" th:if="${form.id != null}">
+       &larrhk; Hủy sửa
+      </a>
+     </div>
+     <form action="/admin/thong-bao/save" class="grid" method="post">
+      <input name="thongBaoId" th:value="${form.id}" type="hidden"/>
+      <div class="field full">
+       <label>
+        Ti&ecirc;u &dstrok;ề *
+       </label>
+       <input name="tieuDe" placeholder="Lịch x&eacute;t tuyển học bạ &dstrok;ợt 1" required="" th:value="${form.title}"/>
+      </div>
+      <div class="field full">
+       <label>
+        Nội dung *
+       </label>
+       <textarea name="noiDung" placeholder="Nhập nội dung th&ocirc;ng b&aacute;o..." required=""><span th:text="${form.content}"></span></textarea>
+      </div>
+      <div class="full">
+       <button class="btn primary">
+        💾
+        <span th:text="${form.id == null ? '&Dstrok;&abreve;ng th&ocirc;ng b&aacute;o' : 'Lưu thay &dstrok;ổi'}">
+         Lưu
+        </span>
+       </button>
+      </div>
+     </form>
+    </div>
+    <div class="panel">
+     <h2>
+      Th&ocirc;ng b&aacute;o &dstrok;&atilde; &dstrok;&abreve;ng
+     </h2>
+     <table>
+      <thead>
+       <tr>
+        <th>
+         STT
+        </th>
+        <th>
+         Ti&ecirc;u &dstrok;ề
+        </th>
+        <th>
+         Nội dung
+        </th>
+        <th>
+         Ng&agrave;y tạo
+        </th>
+        <th>
+         Thao t&aacute;c
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,iter:${items}">
+        <td th:text="${iter.index+1}">
+        </td>
+        <td>
+         <b th:text="${x.tieuDe}">
+          Ti&ecirc;u &dstrok;ề
+         </b>
+        </td>
+        <td th:text="${x.noiDung}">
+         Nội dung
+        </td>
+        <td th:text="${x.ngayTao}">
+         2026
+        </td>
+        <td>
+         <div class="actions">
+          <a class="btn edit" th:href="@{'/admin/thong-bao/edit/'+${x.thongBaoId}}">
+           ✏️ Sửa
+          </a>
+          <form method="post" onsubmit="return confirm('X&oacute;a th&ocirc;ng b&aacute;o n&agrave;y?')" th:action="@{'/admin/thong-bao/delete/'+${x.thongBaoId}}">
+           <button class="btn danger">
+            🗑 X&oacute;a
+           </button>
+          </form>
+         </div>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Xử l&yacute; nhập học
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+  <style>
+body {
+    background:#fff7fa;
+    color:#263044
+}
+.main {
+    margin-left:250px;
+    padding:28px;
+    max-width:1700px
+}
+.panel {
+    background:#fff;
+    border:1px solid #f5c2d8;
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 7px 22px rgba(190,24,93,.06)
+}
+.hint {
+    color:#64748b;
+    font-size:13px
+}
+.badge {
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:999px;
+    font-weight:800;
+    background:#fff1f2;
+    color:#be123c
+}
+.ok {
+    background:#dcfce7;
+    color:#166534
+}
+.pending {
+    background:#fef3c7;
+    color:#92400e
+}
+.danger {
+    background:#fee2e2;
+    color:#991b1b
+}
+.cards {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px
+}
+.stat {
+    background:#fff;
+    border:1px solid #f5c2d8;
+    border-radius:16px;
+    padding:18px
+}
+.stat b {
+    font-size:28px;
+    color:#be123c
+}
+.stat small {
+    display:block;
+    color:#64748b;
+    margin-top:4px
+}
+table {
+    width:100%;
+    border-collapse:collapse
+}
+.section-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:14px
+}
+.section-head h2 {
+    margin:0 0 5px;
+    color:#be123c;
+    font-size:20px
+}
+.enrolled-count {
+    font-weight:800;
+    color:#be123c;
+    background:#fff1f5;
+    border:1px solid #f5c2d8;
+    padding:9px 13px;
+    border-radius:999px;
+    white-space:nowrap
+}
+.table-wrap {
+    overflow:auto
+}
+.enrolled-panel {
+    border-top:4px solid #e11d48
+}
+.enrolled-panel table {
+    min-width:980px
+}
+th,td {
+    padding:10px;
+    border-bottom:1px solid #f3d9e4;
+    text-align:left;
+    font-size:13px;
+    vertical-align:top
+}
+th {
+    background:#fff0f5;
+    color:#9f1239
+}
+.edit {
+    background:#e11d48;
+    color:#fff;
+    border:0;
+    border-radius:8px;
+    padding:8px 12px;
+    font-weight:700
+}
+.field {
+    width:100%;
+    padding:8px;
+    border:1px solid #e5d5dc;
+    border-radius:8px
+}
+.mini {
+    min-width:150px
+}
+.notice {
+    padding:11px 14px;
+    border-radius:10px;
+    background:#ecfdf5;
+    color:#166534;
+    margin-bottom:15px
+}
+@media(max-width:900px) {
+    .cards {
+        grid-template-columns:repeat(2,1fr)
+    }
+    .main {
+        margin-left:0;
+        padding:15px
+    }
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="top" style="margin:-28px -28px 24px">
+    <div>
+     <h1 style="color:#d81b60">
+      Xử l&yacute; nhập học
+     </h1>
+     <p class="hint">
+      Sinh vi&ecirc;n &dstrok;&atilde; gửi x&aacute;c nhận; c&aacute;n bộ kiểm tra, bố tr&iacute; v&agrave; ghi nhận kết quả nhập học.
+     </p>
+    </div>
+    <div>
+     👤
+     <b th:text="${session.currentUser.username}">
+      canbo
+     </b>
+    </div>
+   </header>
+   <div class="notice" th:if="${success}" th:text="${success}">
+   </div>
+   <div class="notice" style="background:#fef2f2;color:#991b1b" th:if="${error}" th:text="${error}">
+   </div>
+   <div class="page-actions" style="display:flex;justify-content:flex-end;gap:10px;margin:0 0 18px;">
+    <a th:href="@{/canbo/nhap-hoc/da-nhap-hoc}" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#e11d48;color:#fff;text-decoration:none;font-weight:700;">
+     🎓 Xem danh sách sinh viên đã nhập học
+    </a>
+   </div>
+   <div class="cards">
+    <div class="stat">
+     <b th:text="${tongTrungTuyen}">
+      0
+     </b>
+     <small>
+      Tổng sinh vi&ecirc;n tr&uacute;ng tuyển
+     </small>
+    </div>
+    <div class="stat">
+     <b th:text="${choXuLy}">
+      0
+     </b>
+     <small>
+      Chờ c&aacute;n bộ xử l&yacute;
+     </small>
+    </div>
+    <div class="stat">
+     <b th:text="${daNhapHoc}">
+      0
+     </b>
+     <small>
+      &Dstrok;&atilde; nhập học
+     </small>
+    </div>
+    <div class="stat">
+     <b th:text="${tyLeNhapHoc+'%'}">
+      0%
+     </b>
+     <small>
+      Tỷ lệ nhập học
+     </small>
+    </div>
+   </div>
+   <section class="panel" style="margin-top:18px">
+    <div style="overflow:auto">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         STT
+        </th>
+        <th>
+         Sinh vi&ecirc;n
+        </th>
+        <th>
+         Th&ocirc;ng tin li&ecirc;n hệ
+        </th>
+        <th>
+         Ng&agrave;nh / Khoa
+        </th>
+        <th>
+         Th&ocirc;ng tin nhập học
+        </th>
+        <th>
+         Trạng th&aacute;i
+        </th>
+        <th>
+         Xử l&yacute;
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,i:${items}">
+        <td th:text="${i.index+1}">
+         1
+        </td>
+        <td>
+         <b th:text="${x.ho_ten}">
+          -
+         </b>
+         <br/>
+         <span class="hint" th:text="${x.cccd}">
+          -
+         </span>
+         <br/>
+         <span class="hint" th:text="${x.ngay_sinh}">
+          -
+         </span>
+         <br/>
+         <span class="hint" th:text="${x.gioi_tinh}">
+          -
+         </span>
+         <br/>
+         <span class="hint" th:text="${x.dia_chi_sv}">
+          -
+         </span>
+         <br/>
+         <span class="hint" th:text="${x.truong_thpt}">
+          -
+         </span>
+        </td>
+        <td>
+         <span th:text="${x.phone}">
+          -
+         </span>
+         <br/>
+         <span th:text="${x.email}">
+          -
+         </span>
+        </td>
+        <td>
+         <b th:text="${x.ma_nganh}">
+          CNTT
+         </b>
+         <br/>
+         <span th:text="${x.ten_nganh}">
+          C&ocirc;ng nghệ th&ocirc;ng tin
+         </span>
+         <br/>
+         <span class="hint" th:text="${x.khoa}">
+          Khoa CNTT
+         </span>
+        </td>
+        <td>
+         <form method="post" th:action="@{'/canbo/nhap-hoc/'+${x.nhap_hoc_id}}">
+          <input class="field" name="coSo" placeholder="Cơ sở" th:value="${x.co_so}"/>
+          <input class="field" name="diaDiem" placeholder="Ph&ograve;ng / &dstrok;ịa &dstrok;iểm" style="margin-top:5px" th:value="${x.dia_diem}"/>
+          <input class="field" name="diaChi" placeholder="&Dstrok;ịa chỉ nhập học" style="margin-top:5px" th:value="${x.dia_chi}"/>
+          <input class="field" name="ngayNhapHoc" style="margin-top:5px" th:value="${x.ngay_nhap_hoc}" type="date"/>
+          <input class="field" name="khungGio" placeholder="08:00 - 11:30" style="margin-top:5px" th:value="${x.khung_gio}"/>
+         </form>
+        </td>
+        <td>
+         <span class="badge" th:classappend="${x.trang_thai == 'DA_NHAP_HOC' ? ' ok' : (x.trang_thai == 'CHO_CAN_BO_XU_LY' ? ' pending' : (x.trang_thai == 'TU_CHOI' ? ' danger' : ''))}" th:text="${x.trang_thai}">
+          CHUA_NHAP_HOC
+         </span>
+         <div class="hint" style="margin-top:6px" th:if="${x.ngay_xac_nhan != null}" th:text="${'Sinh vi&ecirc;n gửi: '+x.ngay_xac_nhan}">
+         </div>
+        </td>
+        <td>
+         <select class="field" name="trangThai">
+          <option th:selected="${x.trang_thai == 'CHUA_NHAP_HOC'}" value="CHUA_NHAP_HOC">
+           Chưa x&aacute;c nhận
+          </option>
+          <option th:selected="${x.trang_thai == 'CHO_CAN_BO_XU_LY'}" value="CHO_CAN_BO_XU_LY">
+           Chờ c&aacute;n bộ xử l&yacute;
+          </option>
+          <option th:selected="${x.trang_thai == 'DA_NHAP_HOC'}" value="DA_NHAP_HOC">
+           &Dstrok;&atilde; nhập học
+          </option>
+          <option th:selected="${x.trang_thai == 'TU_CHOI'}" value="TU_CHOI">
+           Từ chối
+          </option>
+         </select>
+         <input class="field" name="ghiChu" placeholder="Ghi ch&uacute;" style="margin-top:5px" th:value="${x.ghi_chu}"/>
+         <input class="field" name="lyDoTuChoi" placeholder="L&yacute; do từ chối" style="margin-top:5px" th:value="${x.ly_do_tu_choi}"/>
+         <button class="edit" style="margin-top:6px" type="submit">
+          Lưu xử l&yacute;
+         </button>
+        </td>
+       </tr>
+       <tr th:if="${#lists.isEmpty(items)}">
+        <td colspan="7" style="text-align:center;padding:35px;color:#64748b">
+         Chưa c&oacute; sinh vi&ecirc;n tr&uacute;ng tuyển.
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

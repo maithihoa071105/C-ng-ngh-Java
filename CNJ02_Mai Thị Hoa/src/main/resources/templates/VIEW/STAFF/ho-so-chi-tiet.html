@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Chi tiết hồ sơ - C&aacute;n bộ
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+body {
+    margin:0;
+    background:#fff7fa;
+    color:#172033;
+    font-family:"Segoe UI",Arial,sans-serif
+}
+.staff-main {
+    margin-left:250px;
+    padding:28px;
+    min-height:100vh
+}
+.staff-top {
+    background:#fff;
+    border:1px solid #fbcfe8;
+    border-radius:16px;
+    padding:20px 24px;
+    margin-bottom:20px;
+    box-shadow:0 3px 14px rgba(225,29,72,.06)
+}
+.staff-top h1 {
+    font-size:25px;
+    font-weight:800;
+    margin:0
+}
+.staff-top p {
+    margin:5px 0 0;
+    color:#64748b
+}
+.stat-card,.panel {
+    background:#fff;
+    border:1px solid #fbcfe8;
+    border-radius:16px;
+    box-shadow:0 3px 14px rgba(225,29,72,.05)
+}
+.stat-card {
+    padding:18px;
+    height:100%
+}
+.stat-label {
+    color:#64748b
+}
+.stat-num {
+    font-size:30px;
+    font-weight:800;
+    color:#be123c;
+    margin-top:5px
+}
+.panel {
+    padding:20px;
+    margin-top:20px
+}
+.panel-title {
+    font-size:17px;
+    font-weight:800;
+    color:#9f1239;
+    margin-bottom:15px
+}
+.table thead th {
+    background:#fff1f5;
+    color:#9f1239;
+    border-bottom:1px solid #fbcfe8
+}
+.badge-status {
+    display:inline-block;
+    padding:7px 10px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+    background:#fff7ed;
+    color:#c2410c
+}
+.status-ok {
+    background:#ecfdf5;
+    color:#047857
+}
+.status-info {
+    background:#eff6ff;
+    color:#1d4ed8
+}
+.status-no {
+    background:#fef2f2;
+    color:#b91c1c
+}
+.btn-pink {
+    background:#e11d5b;
+    color:#fff;
+    border:0;
+    border-radius:9px;
+    padding:9px 14px;
+    font-weight:700;
+    text-decoration:none
+}
+.btn-pink:hover {
+    background:#be123c;
+    color:#fff
+}
+.info-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 24px
+}
+.info-item {
+    padding:11px 0;
+    border-bottom:1px dashed #fbcfe8
+}
+.info-item label {
+    display:block;
+    color:#64748b;
+    font-size:12px;
+    margin-bottom:4px
+}
+.photo {
+    width:170px;
+    height:210px;
+    object-fit:cover;
+    border:2px solid #f9a8d4;
+    border-radius:12px;
+    background:#fff7fb
+}
+.file-row,.major-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    border:1px solid #fbcfe8;
+    background:#fff7fb;
+    border-radius:11px;
+    padding:12px 14px;
+    margin:8px 0
+}
+.timeline {
+    border-left:3px solid #fbcfe8;
+    padding-left:20px
+}
+.timeline-item {
+    margin-bottom:18px
+}
+.alert {
+    border-radius:10px
+}
+@media(max-width:900px) {
+    .staff-main {
+        margin-left:0;
+        padding:15px
+    }
+    .info-grid {
+        grid-template-columns:1fr
+    }
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="staff-main">
+   <div class="alert alert-success" th:if="${success}" th:text="${success}">
+   </div>
+   <div class="alert alert-danger" th:if="${error}" th:text="${error}">
+   </div>
+   <div class="panel text-center py-5" th:if="${notFound}">
+    <h4>
+     Kh&ocirc;ng t&igrave;m thấy hồ sơ
+    </h4>
+    <a class="btn-pink" href="/canbo/hoso">
+     Quay lại
+    </a>
+   </div>
+   <div th:unless="${notFound}">
+    <div class="staff-top d-flex justify-content-between align-items-center">
+     <div>
+      <h1>
+       <i class="fa-solid fa-folder-open me-2" style="color:#e11d5b">
+       </i>
+       Chi tiết hồ sơ
+       <span th:text="${'HS'+application['ho_so_id']}">
+        HS1
+       </span>
+      </h1>
+      <p>
+       Ng&agrave;y nộp:
+       <b th:text="${application['ngay_nop']}">
+       </b>
+       &middot; C&aacute;n bộ kiểm tra v&agrave; xử l&yacute;.
+      </p>
+     </div>
+     <span class="badge-status" th:classappend="${application['trang_thai']=='DA_DUYET'?' status-ok':(application['trang_thai']=='KHONG_DUYET'?' status-no':' status-info')}" th:text="${application['trang_thai']}">
+     </span>
+    </div>
+    <div class="panel">
+     <div class="row g-4">
+      <div class="col-lg-8">
+       <div class="panel-title">
+        Th&ocirc;ng tin hồ sơ
+       </div>
+       <div class="info-grid">
+        <div class="info-item">
+         <label>
+          Phương thức
+         </label>
+         <b th:text="${application['ma_phuong_thuc']+' - '+application['ten_phuong_thuc']}">
+         </b>
+        </div>
+        <div class="info-item">
+         <label>
+          M&ocirc; tả
+         </label>
+         <b th:text="${application['mo_ta_phuong_thuc'] ?: 'Kh&ocirc;ng c&oacute;'}">
+         </b>
+        </div>
+        <div class="info-item">
+         <label>
+          Trạng th&aacute;i
+         </label>
+         <b th:text="${application['trang_thai']}">
+         </b>
+        </div>
+        <div class="info-item">
+         <label>
+          Ghi ch&uacute;
+         </label>
+         <b th:text="${application['ghi_chu'] ?: 'Kh&ocirc;ng c&oacute;'}">
+         </b>
+        </div>
+       </div>
+      </div>
+      <div class="col-lg-4 text-center">
+       <div class="panel-title">
+        Ảnh th&iacute; sinh
+       </div>
+       <a target="_blank" th:href="${application['avatar_url']}">
+        <img alt="Ảnh th&iacute; sinh" class="photo" th:src="${application['avatar_url']}"/>
+       </a>
+       <div class="small text-secondary mt-2">
+        Ảnh lưu trong hồ sơ / MySQL.
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="panel">
+     <div class="panel-title">
+      Th&ocirc;ng tin th&iacute; sinh
+     </div>
+     <div class="info-grid">
+      <div class="info-item">
+       <label>
+        Họ v&agrave; t&ecirc;n
+       </label>
+       <b th:text="${application['ho_ten']}">
+       </b>
+      </div>
+      <div class="info-item">
+       <label>
+        CCCD
+       </label>
+       <b th:text="${application['cccd']}">
+       </b>
+      </div>
+      <div class="info-item">
+       <label>
+        Ng&agrave;y sinh
+       </label>
+       <b th:text="${application['ngay_sinh'] ?: 'Chưa cập nhật'}">
+       </b>
+      </div>
+      <div class="info-item">
+       <label>
+        Giới t&iacute;nh
+       </label>
+       <b th:text="${application['gioi_tinh'] ?: 'Chưa cập nhật'}">
+       </b>
+      </div>
+      <div class="info-item">
+       <label>
+        Email
+       </label>
+       <b th:text="${application['email']}">
+       </b>
+      </div>
+      <div class="info-item">
+       <label>
+        Số &dstrok;iện thoại
+       </label>
+       <b th:text="${application['phone'] ?: 'Chưa cập nhật'}">
+       </b>
+      </div>
+      <div class="info-item">
+       <label>
+        Trường THPT
+       </label>
+       <b th:text="${application['truong_thpt'] ?: 'Chưa cập nhật'}">
+       </b>
+      </div>
+      <div class="info-item">
+       <label>
+        &Dstrok;ịa chỉ
+       </label>
+       <b th:text="${application['dia_chi'] ?: 'Chưa cập nhật'}">
+       </b>
+      </div>
+     </div>
+    </div>
+    <div class="panel">
+     <div class="panel-title">
+      Nguyện vọng &dstrok;&abreve;ng k&yacute;
+     </div>
+     <div class="text-secondary" th:if="${#lists.isEmpty(application.aspirations)}">
+      Chưa c&oacute; nguyện vọng.
+     </div>
+     <div class="major-row" th:each="n:${application.aspirations}">
+      <div>
+       <b th:text="${'NV'+n.thu_tu_nguyen_vong}">
+       </b>
+       &middot;
+       <span th:text="${n.ma_nganh+' - '+n.ten_nganh}">
+       </span>
+      </div>
+      <span class="badge-status" th:text="${n.trang_thai}">
+      </span>
+     </div>
+    </div>
+    <div class="panel">
+     <div class="panel-title">
+      Ảnh &amp; file minh chứng
+     </div>
+     <div class="text-secondary" th:if="${#lists.isEmpty(application.documents)}">
+      Chưa c&oacute; minh chứng.
+     </div>
+     <div class="file-row" th:each="d:${application.documents}">
+      <div>
+       <b th:text="${d.ten_minh_chung}">
+       </b>
+       <div class="small text-secondary">
+        <span th:text="${d.mime_type}">
+        </span>
+        &middot;
+        <span th:text="${d.kich_thuoc}">
+        </span>
+        bytes
+        <span class="text-danger" th:if="${d.db_size &gt; 0}">
+         &middot; &Dstrok;&atilde; lưu BLOB trong MySQL
+        </span>
+       </div>
+      </div>
+      <div class="d-flex gap-2">
+       <img alt="Ảnh" style="width:45px;height:58px;object-fit:cover;border:1px solid #fbcfe8;border-radius:7px" th:if="${d.loai_minh_chung=='IMAGE_AVATAR'}" th:src="@{'/minh-chung/file/'+${d.minh_chung_id}}"/>
+       <a class="btn btn-sm btn-outline-danger" target="_blank" th:href="@{'/minh-chung/file/'+${d.minh_chung_id}}">
+        Mở file
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="panel">
+     <div class="panel-title">
+      &Dstrok;iểm &amp; kết quả
+     </div>
+     <div class="text-secondary" th:if="${#lists.isEmpty(application.scores)}">
+      Chưa nhập &dstrok;iểm.
+     </div>
+     <span class="badge bg-light text-dark border me-2 mb-2" th:each="x:${application.scores}" th:text="${x.ten_mon+' : '+x.diem_so}">
+     </span>
+     <div class="alert alert-success mt-3 mb-0" th:if="${application.result != null}">
+      <b>
+       Kết quả:
+      </b>
+      <span th:text="${application.result.trang_thai_ket_qua}">
+      </span>
+      &middot;
+      <b>
+       Ng&agrave;nh:
+      </b>
+      <span th:text="${application.result.ma_nganh+' - '+application.result.ten_nganh}">
+      </span>
+      &middot;
+      <b>
+       &Dstrok;iểm:
+      </b>
+      <span th:text="${application.result.diem_xet_tuyen}">
+      </span>
+     </div>
+    </div>
+    <div class="panel">
+     <div class="panel-title">
+      Tiếp nhận &amp; xử l&yacute;
+     </div>
+     <form method="post" th:action="@{'/canbo/hoso/'+${application['ho_so_id']}+'/status'}">
+      <div class="row g-3">
+       <div class="col-md-4">
+        <select class="form-select" name="status" required="">
+         <option th:selected="${application['trang_thai']=='TIEP_NHAN'}" value="TIEP_NHAN">
+          &Dstrok;&atilde; tiếp nhận
+         </option>
+         <option th:selected="${application['trang_thai']=='DANG_XU_LY'}" value="DANG_XU_LY">
+          &Dstrok;ang xử l&yacute;
+         </option>
+         <option th:selected="${application['trang_thai']=='DA_DUYET'}" value="DA_DUYET">
+          &Dstrok;&atilde; duyệt
+         </option>
+         <option th:selected="${application['trang_thai']=='KHONG_DUYET'}" value="KHONG_DUYET">
+          Kh&ocirc;ng duyệt
+         </option>
+        </select>
+       </div>
+       <div class="col-md-6">
+        <input class="form-control" name="note" placeholder="Ghi ch&uacute; xử l&yacute;"/>
+       </div>
+       <div class="col-md-2">
+        <button class="btn-pink w-100">
+         Lưu
+        </button>
+       </div>
+      </div>
+     </form>
+    </div>
+    <a class="btn btn-outline-secondary mb-4" href="/canbo/hoso">
+     &larr; Quay lại danh s&aacute;ch
+    </a>
+   </div>
+  </main>
+ </body>
+</html>
+

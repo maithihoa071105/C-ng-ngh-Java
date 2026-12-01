@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Phương thức x&eacute;t tuyển
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-pages.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-shared.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+  <style>
+.hint {
+    color:#64748b;
+    font-size:13px
+}
+.hero {
+    background:linear-gradient(135deg,#fff,#fff0f6);
+    border:1px solid #f9c7dc;
+    border-radius:18px;
+    padding:22px
+}
+.code {
+    font-weight:800;
+    color:#be185d;
+    background:#fff1f7;
+    padding:5px 9px;
+    border-radius:8px
+}
+.edit {
+    background:#fff1f7;
+    color:#be185d
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="top">
+    <div>
+     <h1>
+      Phương thức x&eacute;t tuyển
+     </h1>
+     <p class="hint">
+      Danh mục phương thức d&ugrave;ng chung cho sinh vi&ecirc;n, c&aacute;n bộ v&agrave; chỉ ti&ecirc;u.
+     </p>
+    </div>
+    <div>
+     👤
+     <b th:text="${session.currentUser.username}">
+      admin
+     </b>
+    </div>
+   </header>
+   <section class="content">
+    <div class="notice" th:if="${param.success}">
+     &checkmark; &Dstrok;&atilde; cập nhật phương thức v&agrave;o MySQL.
+    </div>
+    <div class="panel hero">
+     <div class="toolbar">
+      <div>
+       <h2 th:text="${form.id == null ? '➕ Th&ecirc;m phương thức' : '✏️ Sửa phương thức'}">
+        Th&ecirc;m phương thức
+       </h2>
+       <span class="hint">
+        V&iacute; dụ: PT100 &ndash; X&eacute;t &dstrok;iểm thi tốt nghiệp THPT; PT200 &ndash; X&eacute;t học bạ THPT.
+       </span>
+      </div>
+      <a class="btn muted" href="/admin/phuong-thuc" th:if="${form.id != null}">
+       &larrhk; Hủy sửa
+      </a>
+     </div>
+     <form action="/admin/phuong-thuc/save" class="grid" method="post">
+      <input name="phuongThucId" th:value="${form.id}" type="hidden"/>
+      <div class="field">
+       <label>
+        M&atilde; phương thức *
+       </label>
+       <input name="maPhuongThuc" placeholder="PT200" required="" th:value="${form.code}"/>
+      </div>
+      <div class="field">
+       <label>
+        T&ecirc;n phương thức *
+       </label>
+       <input name="tenPhuongThuc" placeholder="X&eacute;t &dstrok;iểm thi tốt nghiệp THPT" required="" th:value="${form.name}"/>
+      </div>
+      <div class="field full">
+       <label>
+        M&ocirc; tả
+       </label>
+       <textarea name="moTa" placeholder="M&ocirc; tả c&aacute;ch x&eacute;t tuyển, &dstrok;iều kiện..." th:text="${form.description}"></textarea>
+      </div>
+      <div class="full">
+       <button class="btn primary">
+        💾
+        <span th:text="${form.id == null ? 'Th&ecirc;m phương thức' : 'Lưu thay &dstrok;ổi'}">
+         Lưu
+        </span>
+       </button>
+      </div>
+     </form>
+    </div>
+    <div class="panel">
+     <h2>
+      Danh s&aacute;ch phương thức
+     </h2>
+     <table>
+      <thead>
+       <tr>
+        <th>
+         STT
+        </th>
+        <th>
+         M&atilde;
+        </th>
+        <th>
+         T&ecirc;n phương thức
+        </th>
+        <th>
+         M&ocirc; tả
+        </th>
+        <th>
+         Thao t&aacute;c
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,iter:${items}">
+        <td th:text="${iter.index+1}">
+        </td>
+        <td>
+         <span class="code" th:text="${x.maPhuongThuc}">
+          PT200
+         </span>
+        </td>
+        <td>
+         <b th:text="${x.tenPhuongThuc}">
+          X&eacute;t &dstrok;iểm thi
+         </b>
+        </td>
+        <td th:text="${x.moTa}">
+         ...
+        </td>
+        <td>
+         <div class="actions">
+          <a class="btn edit" th:href="@{'/admin/phuong-thuc/edit/'+${x.phuongThucId}}">
+           ✏️ Sửa
+          </a>
+          <form method="post" onsubmit="return confirm('X&oacute;a phương thức n&agrave;y?')" th:action="@{'/admin/phuong-thuc/delete/'+${x.phuongThucId}}">
+           <button class="btn danger">
+            🗑 X&oacute;a
+           </button>
+          </form>
+         </div>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   X&aacute;c nhận nhập học
+  </title>
+  <link rel="stylesheet" th:href="@{/css/user-portal.css}"/>
+  <style>
+.box {
+    background:#fff;
+    border:1px solid #f4c9dc;
+    border-radius:18px;
+    padding:22px;
+    margin:20px;
+    box-shadow:0 8px 25px rgba(190,24,93,.06)
+}
+.item {
+    border:1px solid #f3d1df;
+    border-radius:15px;
+    padding:18px;
+    margin-bottom:18px
+}
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px
+}
+.field {
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #e5d5dc;
+    border-radius:9px;
+    background:#fff
+}
+.label {
+    font-size:12px;
+    color:#9f174c;
+    font-weight:800;
+    margin-bottom:5px
+}
+.status {
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:999px;
+    font-weight:800;
+    background:#fff1f2;
+    color:#be123c
+}
+.ok {
+    background:#dcfce7;
+    color:#166534
+}
+.pending {
+    background:#fef3c7;
+    color:#92400e
+}
+.muted {
+    color:#64748b;
+    font-size:13px
+}
+.btn {
+    border:0;
+    border-radius:9px;
+    padding:11px 16px;
+    background:#e11d48;
+    color:#fff;
+    font-weight:700
+}
+.btn:disabled {
+    opacity:.55;
+    cursor:not-allowed
+}
+@media(max-width:700px) {
+    .grid {
+        grid-template-columns:1fr
+    }
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/user-shell :: topbar}">
+  </div>
+  <div th:replace="~{VIEW/COMMON/user-shell :: sidebar}">
+  </div>
+  <main class="main-content">
+   <div class="box">
+    <h2 style="color:#be123c">
+     <i class="fa-solid fa-school me-2">
+     </i>
+     X&aacute;c nhận nhập học
+    </h2>
+    <p class="muted">
+     Sinh vi&ecirc;n tr&uacute;ng tuyển phải kiểm tra v&agrave; &dstrok;iền &dstrok;ầy &dstrok;ủ th&ocirc;ng tin trước khi gửi x&aacute;c nhận. Sau khi gửi, hồ sơ sẽ chuyển sang c&aacute;n bộ xử l&yacute;.
+    </p>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}">
+    </div>
+    <div class="alert alert-danger" th:if="${error}" th:text="${error}">
+    </div>
+    <div class="item" th:each="x:${items}">
+     <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <div>
+       <h4 th:text="${x.ma_nganh+' - '+x.ten_nganh}">
+        CNTT - C&ocirc;ng nghệ th&ocirc;ng tin
+       </h4>
+       <div class="muted" th:text="${x.khoa}">
+        Khoa C&ocirc;ng nghệ th&ocirc;ng tin
+       </div>
+      </div>
+      <span class="status" th:classappend="${x.trang_thai_nhap_hoc == 'DA_NHAP_HOC' ? ' ok' : (x.trang_thai_nhap_hoc == 'CHO_CAN_BO_XU_LY' ? ' pending' : '')}" th:text="${x.trang_thai_nhap_hoc}">
+       CHUA_NHAP_HOC
+      </span>
+     </div>
+     <div class="grid" style="margin-top:15px">
+      <div>
+       <div class="label">
+        Họ v&agrave; t&ecirc;n *
+       </div>
+       <input class="field form-required" name="hoTen" required="" th:attr="form=|form-${x.ket_qua_id}|" th:value="${x.ho_ten}"/>
+      </div>
+      <div>
+       <div class="label">
+        CCCD *
+       </div>
+       <input class="field form-required" name="cccd" required="" th:attr="form=|form-${x.ket_qua_id}|" th:value="${x.cccd}"/>
+      </div>
+      <div>
+       <div class="label">
+        Ng&agrave;y sinh *
+       </div>
+       <input class="field form-required" name="ngaySinh" required="" th:attr="form=|form-${x.ket_qua_id}|" th:value="${x.ngay_sinh}" type="date"/>
+      </div>
+      <div>
+       <div class="label">
+        Giới t&iacute;nh *
+       </div>
+       <select class="field" name="gioiTinh" required="" th:attr="form=|form-${x.ket_qua_id}|">
+        <option value="">
+         -- Chọn --
+        </option>
+        <option th:selected="${x.gioi_tinh == 'Nam'}" value="Nam">
+         Nam
+        </option>
+        <option th:selected="${x.gioi_tinh == 'Nữ'}" value="Nữ">
+         Nữ
+        </option>
+        <option th:selected="${x.gioi_tinh == 'Kh&aacute;c'}" value="Kh&aacute;c">
+         Kh&aacute;c
+        </option>
+       </select>
+      </div>
+      <div>
+       <div class="label">
+        Số &dstrok;iện thoại *
+       </div>
+       <input class="field" name="phone" pattern="[0-9]{9,15}" required="" th:attr="form=|form-${x.ket_qua_id}|" th:value="${x.phone}"/>
+      </div>
+      <div>
+       <div class="label">
+        Email *
+       </div>
+       <input class="field" name="email" required="" th:attr="form=|form-${x.ket_qua_id}|" th:value="${x.email}" type="email"/>
+      </div>
+      <div>
+       <div class="label">
+        &Dstrok;ịa chỉ *
+       </div>
+       <input class="field" name="diaChi" required="" th:attr="form=|form-${x.ket_qua_id}|" th:value="${x.dia_chi}"/>
+      </div>
+      <div>
+       <div class="label">
+        Trường THPT *
+       </div>
+       <input class="field" name="truongThpt" required="" th:attr="form=|form-${x.ket_qua_id}|" th:value="${x.truong_thpt}"/>
+      </div>
+     </div>
+     <div class="grid" style="margin-top:15px">
+      <div class="info">
+       <div class="label">
+        Cơ sở nhập học
+       </div>
+       <div class="value" th:text="${x.co_so != null ? x.co_so : 'Chưa &dstrok;ược c&aacute;n bộ ph&acirc;n'}">
+        -
+       </div>
+      </div>
+      <div class="info">
+       <div class="label">
+        &Dstrok;ịa &dstrok;iểm / &dstrok;ịa chỉ
+       </div>
+       <div class="value">
+        <span th:text="${x.dia_diem != null ? x.dia_diem : 'Chưa &dstrok;ược ph&acirc;n'}">
+        </span>
+        <br/>
+        <span class="muted" th:text="${x.dia_chi_nhap_hoc != null ? x.dia_chi_nhap_hoc : ''}">
+        </span>
+       </div>
+      </div>
+      <div class="info">
+       <div class="label">
+        Ng&agrave;y / giờ nhập học
+       </div>
+       <div class="value">
+        <span th:text="${x.ngay_nhap_hoc != null ? x.ngay_nhap_hoc : 'Chưa cập nhật'}">
+        </span>
+        <span th:text="${x.khung_gio != null ? x.khung_gio : ''}">
+        </span>
+       </div>
+      </div>
+      <div class="info">
+       <div class="label">
+        Kết quả
+       </div>
+       <div class="value" th:text="${x.trang_thai_ket_qua}">
+        TRUNG_TUYEN
+       </div>
+      </div>
+     </div>
+     <div class="muted" style="margin-top:12px" th:if="${x.ghi_chu != null}">
+      <b>
+       Th&ocirc;ng b&aacute;o của c&aacute;n bộ:
+      </b>
+      <span th:text="${x.ghi_chu}">
+      </span>
+     </div>
+     <div class="alert alert-danger" style="margin-top:12px" th:if="${x.ly_do_tu_choi != null}">
+      <b>
+       L&yacute; do từ chối:
+      </b>
+      <span th:text="${x.ly_do_tu_choi}">
+      </span>
+     </div>
+     <form method="post" style="margin-top:18px" th:action="@{'/nhap-hoc/xac-nhan/'+${x.ket_qua_id}}" th:id="${'form-'+x.ket_qua_id}">
+      <button class="btn" th:disabled="${x.trang_thai_nhap_hoc == 'CHO_CAN_BO_XU_LY' or x.trang_thai_nhap_hoc == 'DA_NHAP_HOC'}" type="submit">
+       &checkmark; Gửi x&aacute;c nhận nhập học
+      </button>
+     </form>
+     <div class="alert alert-warning" style="margin-top:12px" th:if="${x.trang_thai_nhap_hoc == 'CHO_CAN_BO_XU_LY'}">
+      Hồ sơ &dstrok;&atilde; &dstrok;ược gửi. C&aacute;n bộ &dstrok;ang xử l&yacute;.
+     </div>
+     <div class="alert alert-success" style="margin-top:12px" th:if="${x.trang_thai_nhap_hoc == 'DA_NHAP_HOC'}">
+      Hồ sơ &dstrok;&atilde; &dstrok;ược c&aacute;n bộ ghi nhận nhập học.
+     </div>
+    </div>
+    <div class="alert alert-info" th:if="${#lists.isEmpty(items)}">
+     Bạn chưa c&oacute; kết quả tr&uacute;ng tuyển n&ecirc;n chưa c&oacute; hồ sơ nhập học.
+    </div>
+   </div>
+  </main>
+ </body>
+</html>
+

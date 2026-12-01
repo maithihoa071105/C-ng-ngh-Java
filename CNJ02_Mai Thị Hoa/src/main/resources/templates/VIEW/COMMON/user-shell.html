@@ -1,0 +1,91 @@
+<div class="top-navbar d-flex align-items-center justify-content-between" th:fragment="topbar">
+ <div class="d-flex align-items-center gap-3">
+  <button class="btn btn-light border-0 p-1">
+   <i class="fa-solid fa-bars fs-5 text-secondary">
+   </i>
+  </button>
+  <div class="d-flex align-items-center gap-2">
+   <i class="fa-solid fa-graduation-cap fs-3 text-danger">
+   </i>
+   <div class="brand-title">
+    HỆ THỐNG QUẢN L&Yacute;
+    <br/>
+    HỒ SƠ X&Eacute;T TUYỂN &amp; CHỈ TI&Ecirc;U TUYỂN SINH
+   </div>
+  </div>
+ </div>
+ <div class="top-user">
+  <i class="fa-regular fa-bell text-secondary fs-5">
+  </i>
+  <div class="avatar-sm">
+   <i class="fa-solid fa-user">
+   </i>
+  </div>
+  <div>
+   <b th:text="${user.username}">
+    Maihoa
+   </b>
+   <small class="d-block text-secondary">
+    Th&iacute; sinh
+   </small>
+  </div>
+ </div>
+</div>
+<div class="sidebar" th:fragment="sidebar">
+ <div class="nav flex-column">
+  <a class="nav-link" th:classappend="${tabId=='home'}?' active':''" th:href="@{/trang-chu}">
+   <i class="fa-solid fa-house">
+   </i>
+   Trang chủ
+  </a>
+  <a class="nav-link" th:classappend="${tabId=='hoso'}?' active':''" th:href="@{/ho-so}">
+   <i class="fa-regular fa-id-card">
+   </i>
+   Hồ sơ của t&ocirc;i
+  </a>
+  <a class="nav-link" th:classappend="${tabId=='dangky'}?' active':''" th:href="@{/dang-ky-xet-tuyen}">
+   <i class="fa-solid fa-user-plus">
+   </i>
+   &Dstrok;&abreve;ng k&yacute; x&eacute;t tuyển
+  </a>
+  <a class="nav-link" th:classappend="${tabId=='theodoi'}?' active':''" th:href="@{/theo-doi-ho-so}">
+   <i class="fa-regular fa-compass">
+   </i>
+   Theo d&otilde;i hồ sơ
+  </a>
+  <a class="nav-link" th:classappend="${tabId=='ketqua'}?' active':''" th:href="@{/ket-qua}">
+   <i class="fa-solid fa-chart-line">
+   </i>
+   Kết quả x&eacute;t tuyển
+  </a>
+  <a class="nav-link" th:classappend="${tabId=='nhaphoc'}?' active':''" th:href="@{/nhap-hoc}">
+   <i class="fa-solid fa-school">
+   </i>
+   Nhập học
+  </a>
+  <a class="nav-link" th:classappend="${tabId=='thongbao'}?' active':''" th:href="@{/thong-bao}">
+   <i class="fa-regular fa-bell">
+   </i>
+   Th&ocirc;ng b&aacute;o
+  </a>
+  <div class="nav-section-title">
+   T&Agrave;I KHOẢN
+  </div>
+  <a class="nav-link" th:classappend="${tabId=='profile'}?' active':''" th:href="@{/profile}">
+   <i class="fa-regular fa-user">
+   </i>
+   Th&ocirc;ng tin t&agrave;i khoản
+  </a>
+  <a class="nav-link" th:classappend="${tabId=='password'}?' active':''" th:href="@{/change-password}">
+   <i class="fa-solid fa-arrows-rotate">
+   </i>
+   &Dstrok;ổi mật khẩu
+  </a>
+  <a class="nav-link text-danger" th:href="@{/logout}">
+   <i class="fa-solid fa-arrow-right-from-bracket">
+   </i>
+   &Dstrok;&abreve;ng xuất
+  </a>
+ </div>
+</div>
+

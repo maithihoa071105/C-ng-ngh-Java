@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   &Dstrok;&abreve;ng nhập hệ thống
+  </title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+.bg-pink-custom {
+    background-color: #E91E63;
+}
+.bg-pink-hover:hover {
+    background-color: #D81B60;
+}
+.text-pink-custom {
+    color: #E91E63;
+}
+.border-pink-custom {
+    border-color: #E91E63;
+}
+.focus-pink:focus {
+    border-color: #E91E63;
+    box-shadow: 0 0 0 1px #E91E63;
+}
+  </style>
+ </head>
+ <body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+  <!-- ========================================================= -->
+  <!-- KHUNG ĐĂNG NHẬP -->
+  <!-- ================================================= -->
+  <div class="bg-white rounded-lg shadow-xl w-full max-w-3xl overflow-hidden border border-gray-200">
+   <!-- ===================================================== -->
+   <!-- THANH TIÊU ĐỀ -->
+   <!-- ===================================================== -->
+   <div class="bg-white px-4 py-2 flex justify-between items-center border-b border-gray-200">
+    <div class="flex items-center space-x-2 text-sm text-gray-600">
+     <i class="fa-solid fa-graduation-cap text-pink-custom">
+     </i>
+     <span class="font-medium">
+      &Dstrok;&abreve;ng nhập hệ thống
+     </span>
+    </div>
+    <div class="flex items-center space-x-3 text-gray-400 text-xs">
+     <button class="hover:text-gray-600" type="button">
+      <i class="fa-solid fa-minus">
+      </i>
+     </button>
+     <button class="hover:text-gray-600" type="button">
+      <i class="fa-regular fa-square">
+      </i>
+     </button>
+     <button class="hover:text-red-500" type="button">
+      <i class="fa-solid fa-xmark">
+      </i>
+     </button>
+    </div>
+   </div>
+   <!-- ===================================================== -->
+   <!-- NỘI DUNG -->
+   <!-- ===================================================== -->
+   <div class="grid grid-cols-1 md:grid-cols-12">
+    <!-- ================================================= -->
+    <!-- BÊN TRÁI - BANNER -->
+    <!-- ================================================= -->
+    <div class="md:col-span-5 bg-pink-50 p-8 flex flex-col justify-center items-center text-center border-r border-pink-100">
+     <div class="mb-6 relative">
+      <div class="w-24 h-24 bg-pink-100 rounded-full flex items-center justify-center">
+       <i class="fa-solid fa-graduation-cap text-5xl text-pink-custom">
+       </i>
+      </div>
+     </div>
+     <h2 class="text-pink-custom font-bold text-lg leading-snug tracking-wide uppercase">
+      HỆ THỐNG
+      <br/>
+      QUẢN L&Yacute; HỒ SƠ X&Eacute;T TUYỂN
+      <br/>
+      V&Agrave; CHỈ TI&Ecirc;U TUYỂN SINH
+     </h2>
+     <p class="text-gray-500 text-xs mt-4">
+      Hệ thống quản l&yacute; tuyển sinh trực tuyến
+     </p>
+    </div>
+    <!-- ================================================= -->
+    <!-- BÊN PHẢI - FORM -->
+    <!-- ================================================= -->
+    <div class="md:col-span-7 p-8 flex flex-col justify-center">
+     <!-- TIÊU ĐỀ -->
+     <h3 class="text-pink-custom font-bold text-xl text-center mb-6 tracking-wide">
+      &Dstrok;&Abreve;NG NHẬP
+     </h3>
+     <!-- ================================================= -->
+     <!-- THÔNG BÁO ĐĂNG NHẬP THẤT BẠI -->
+     <!-- ================================================= -->
+     <div class="mb-4 p-3 bg-red-100 text-red-700 text-xs rounded border border-red-200" th:if="${errorLogin}">
+      <i class="fa-solid fa-circle-exclamation mr-1">
+      </i>
+      <span th:text="${errorLogin}">
+       T&ecirc;n &dstrok;&abreve;ng nhập hoặc mật khẩu kh&ocirc;ng ch&iacute;nh x&aacute;c!
+      </span>
+     </div>
+     <!-- ================================================= -->
+     <!-- ĐĂNG KÝ THÀNH CÔNG -->
+     <!-- ================================================= -->
+     <div class="mb-4 p-3 bg-green-100 text-green-700 text-xs rounded border border-green-200" th:if="${param.registered}">
+      <i class="fa-solid fa-circle-check mr-1">
+      </i>
+      &Dstrok;&abreve;ng k&yacute; t&agrave;i khoản th&agrave;nh c&ocirc;ng!
+                Vui l&ograve;ng &dstrok;&abreve;ng nhập.
+     </div>
+     <!-- ================================================= -->
+     <!-- FORM LOGIN -->
+     <!-- ================================================= -->
+     <form class="space-y-4" method="post" th:action="@{/login}">
+      <!-- ============================================= -->
+      <!-- USERNAME -->
+      <!-- ============================================= -->
+      <div class="relative">
+       <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+        <i class="fa-regular fa-user">
+        </i>
+       </span>
+       <input autocomplete="username" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm" name="username" placeholder="T&ecirc;n &dstrok;&abreve;ng nhập" required="" th:value="${param.username}" type="text"/>
+      </div>
+      <!-- ============================================= -->
+      <!-- PASSWORD -->
+      <!-- ============================================= -->
+      <div class="relative">
+       <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+        <i class="fa-solid fa-lock">
+        </i>
+       </span>
+       <input autocomplete="current-password" class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm" id="passwordInput" name="password" placeholder="Mật khẩu" required="" type="password"/>
+       <!-- NÚT HIỆN MẬT KHẨU -->
+       <button class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-pink-500" onclick="togglePassword()" type="button">
+        <i class="fa-regular fa-eye" id="eyeIcon">
+        </i>
+       </button>
+      </div>
+      <!-- ============================================= -->
+      <!-- VAI TRÒ -->
+      <!-- ============================================= -->
+      <div>
+       <label class="block text-xs font-semibold text-gray-700 mb-1">
+        Vai tr&ograve; &dstrok;&abreve;ng nhập
+       </label>
+       <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm text-gray-700" name="role">
+        <option value="3">
+         Sinh vi&ecirc;n
+        </option>
+        <option value="2">
+         C&aacute;n bộ x&eacute;t tuyển
+        </option>
+        <option value="1">
+         Quản trị vi&ecirc;n
+        </option>
+       </select>
+      </div>
+      <!-- ============================================= -->
+      <!-- GHI NHỚ + QUÊN MẬT KHẨU -->
+      <!-- ============================================= -->
+      <div class="flex items-center justify-between text-xs">
+       <label class="flex items-center text-gray-600 cursor-pointer">
+        <input class="rounded border-gray-300 text-pink-custom focus:ring-pink-500 mr-2" name="remember" type="checkbox"/>
+        Ghi nhớ &dstrok;&abreve;ng nhập
+       </label>
+       <a class="text-pink-custom hover:underline" href="#">
+        Qu&ecirc;n mật khẩu?
+       </a>
+      </div>
+      <!-- ============================================= -->
+      <!-- NÚT ĐĂNG NHẬP -->
+      <!-- ============================================= -->
+      <button class="w-full bg-pink-custom bg-pink-hover text-white font-medium py-2 rounded transition duration-200 text-sm shadow" type="submit">
+       <i class="fa-solid fa-right-to-bracket mr-1">
+       </i>
+       &Dstrok;&abreve;ng nhập
+      </button>
+     </form>
+     <!-- ================================================= -->
+     <!-- ĐĂNG KÝ -->
+     <!-- ================================================= -->
+     <div class="mt-6 text-center text-xs text-gray-600 border-t border-gray-100 pt-4">
+      Chưa c&oacute; t&agrave;i khoản?
+      <a class="text-pink-custom font-semibold hover:underline" th:href="@{/register}">
+       &Dstrok;&abreve;ng k&yacute; ngay
+      </a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT -->
+  <!-- ========================================================= -->
+  <script>
+   function togglePassword() {
+
+        const input =
+            document.getElementById("passwordInput");
+
+        const icon =
+            document.getElementById("eyeIcon");
+
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            icon.classList.remove("fa-eye");
+
+            icon.classList.add("fa-eye-slash");
+
+        } else {
+
+            input.type = "password";
+
+            icon.classList.remove("fa-eye-slash");
+
+            icon.classList.add("fa-eye");
+
+        }
+
+    }
+  </script>
+  <script>
+   const u=document.querySelector('input[name="username"]'); const r=document.querySelector('select[name="role"]');
+function autoRole(){const v=(u?.value||'').trim().toLowerCase(); if(v==='admin') r.value='1'; else if(v==='canbo') r.value='2'; else if(v) r.value='3';}
+u?.addEventListener('input',autoRole);
+  </script>
+ </body>
+</html>
+

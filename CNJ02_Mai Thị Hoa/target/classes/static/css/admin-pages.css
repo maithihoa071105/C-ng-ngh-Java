@@ -1,0 +1,183 @@
+* {
+    box-sizing:border-box
+}
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#fff5f9;
+    color:#333
+}
+.layout {
+    display:flex;
+    min-height:100vh
+}
+.side {
+    width:250px;
+    position:fixed;
+    inset:0 auto 0 0;
+    background:linear-gradient(180deg,#ec1760,#c2185b);
+    color:#fff;
+    padding:24px 15px;
+    overflow:auto
+}
+.brand {
+    text-align:center
+}
+.brand .logo {
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:#fff;
+    color:#ec1760;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    margin:auto
+}
+.brand h2 {
+    font-size:16px;
+    line-height:1.35;
+    margin:12px 0 4px
+}
+.brand p {
+    font-size:12px
+}
+.nav {
+    margin-top:20px
+}
+.nav a {
+    display:block;
+    color:#fff;
+    text-decoration:none;
+    padding:11px 12px;
+    border-radius:9px;
+    margin:4px 0
+}
+.nav a:hover {
+    background:#ffffff2b
+}
+.main {
+    margin-left:250px;
+    width:calc(100% - 250px)
+}
+.top {
+    height:72px;
+    background:#fff;
+    border-bottom:1px solid #eee;
+    padding:0 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between
+}
+.top h1 {
+    color:#d81b60;
+    font-size:23px
+}
+.content {
+    padding:28px 32px
+}
+.panel {
+    background:#fff;
+    border-radius:14px;
+    padding:22px;
+    box-shadow:0 5px 20px #0000000b;
+    margin-bottom:20px
+}
+.toolbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px
+}
+.btn {
+    border:0;
+    border-radius:8px;
+    padding:9px 14px;
+    cursor:pointer
+}
+.primary {
+    background:#e91e63;
+    color:#fff
+}
+.danger {
+    background:#fbe0e7;
+    color:#c2185b
+}
+.muted {
+    background:#f3f3f3
+}
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px
+}
+.field label {
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:6px
+}
+.field input,.field select,.field textarea {
+    width:100%;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:8px
+}
+.field textarea {
+    min-height:90px
+}
+.full {
+    grid-column:1/-1
+}
+table {
+    width:100%;
+    border-collapse:collapse
+}
+th,td {
+    padding:11px 9px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+    font-size:13px
+}
+th {
+    background:#fff0f5;
+    color:#c2185b
+}
+.badge {
+    padding:5px 9px;
+    border-radius:20px;
+    background:#fce4ec;
+    color:#c2185b;
+    font-size:11px
+}
+.actions {
+    display:flex;
+    gap:5px;
+    align-items:center
+}
+.notice {
+    padding:12px;
+    background:#eaf8ef;
+    color:#187a3d;
+    border-radius:8px;
+    margin-bottom:15px
+}
+@media(max-width:900px) {
+    .side {
+        width:210px
+    }
+    .main {
+        margin-left:210px;
+        width:calc(100% - 210px)
+    }
+    .grid {
+        grid-template-columns:1fr
+    }
+}
+/* ID/STT in admin tables: display-only sequential numbering is rendered by Thymeleaf loop index. */
+table th:first-child, table td:first-child {
+    white-space: nowrap;
+    text-align: center;
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Quản l&yacute; sinh vi&ecirc;n
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-pages.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-shared.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="top">
+    <h1>
+     Quản l&yacute; sinh vi&ecirc;n
+    </h1>
+    <div>
+     👤
+     <b th:text="${session.currentUser.username}">
+      admin
+     </b>
+    </div>
+   </header>
+   <section class="content">
+    <div class="notice" th:if="${param.success}">
+     &checkmark; Dữ liệu &dstrok;&atilde; &dstrok;ược cập nhật v&agrave;o MySQL.
+    </div>
+    <div class="panel">
+     <h2 th:text="${form.sinhVienId == null ? '➕ Th&ecirc;m sinh vi&ecirc;n' : '✏️ Sửa sinh vi&ecirc;n'}">
+      Quản l&yacute; sinh vi&ecirc;n
+     </h2>
+     <form action="/admin/sinh-vien/save" class="grid" method="post">
+      <input name="sinhVienId" th:value="${form.sinhVienId}" type="hidden"/>
+      <div class="field">
+       <label>
+        User ID
+       </label>
+       <input name="userId" required="" th:value="${form.userId}" type="number"/>
+      </div>
+      <div class="field">
+       <label>
+        Họ t&ecirc;n
+       </label>
+       <input name="hoTen" required="" th:value="${form.hoTen}"/>
+      </div>
+      <div class="field">
+       <label>
+        CCCD
+       </label>
+       <input name="cccd" required="" th:value="${form.cccd}"/>
+      </div>
+      <div class="field">
+       <label>
+        Ng&agrave;y sinh
+       </label>
+       <input name="ngaySinh" th:value="${form.ngaySinh}" type="date"/>
+      </div>
+      <div class="field">
+       <label>
+        Giới t&iacute;nh
+       </label>
+       <select name="gioiTinh">
+        <option value="">
+         -- Chọn --
+        </option>
+        <option th:selected="${form.gioiTinh == 'Nam'}" value="Nam">
+         Nam
+        </option>
+        <option th:selected="${form.gioiTinh == 'Nữ'}" value="Nữ">
+         Nữ
+        </option>
+       </select>
+      </div>
+      <div class="field">
+       <label>
+        THPT
+       </label>
+       <input name="truongThpt" th:value="${form.truongThpt}"/>
+      </div>
+      <div class="field full">
+       <label>
+        &Dstrok;ịa chỉ
+       </label>
+       <textarea name="diaChi" th:text="${form.diaChi}"></textarea>
+      </div>
+      <div class="full">
+       <button class="btn primary">
+        💾
+        <span th:text="${form.sinhVienId == null ? 'Th&ecirc;m sinh vi&ecirc;n' : 'Lưu thay &dstrok;ổi'}">
+         Lưu
+        </span>
+       </button>
+       <a class="btn muted" href="/admin/sinh-vien" th:if="${form.sinhVienId != null}">
+        &larrhk; Hủy sửa
+       </a>
+      </div>
+     </form>
+    </div>
+    <div class="panel">
+     <div class="toolbar">
+      <h2>
+       Danh s&aacute;ch
+      </h2>
+     </div>
+     <table>
+      <thead>
+       <tr>
+        <th>
+         ID
+        </th>
+        <th>
+         User
+        </th>
+        <th>
+         Họ t&ecirc;n
+        </th>
+        <th>
+         CCCD
+        </th>
+        <th>
+         Ng&agrave;y sinh
+        </th>
+        <th>
+         Giới t&iacute;nh
+        </th>
+        <th>
+         &Dstrok;ịa chỉ
+        </th>
+        <th>
+         THPT
+        </th>
+        <th>
+         Thao t&aacute;c
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,iter:${items}">
+        <td th:text="${iter.index + 1}">
+        </td>
+        <td th:text="${x.userId}">
+        </td>
+        <td th:text="${x.hoTen}">
+        </td>
+        <td th:text="${x.cccd}">
+        </td>
+        <td th:text="${x.ngaySinh}">
+        </td>
+        <td th:text="${x.gioiTinh}">
+        </td>
+        <td th:text="${x.diaChi}">
+        </td>
+        <td th:text="${x.truongThpt}">
+        </td>
+        <td>
+         <div class="actions">
+          <a class="btn muted" th:href="@{'/admin/sinh-vien/edit/'+${x.sinhVienId}}">
+           ✏️ Sửa
+          </a>
+          <form method="post" th:action="@{'/admin/sinh-vien/delete/'+${x.sinhVienId}}">
+           <button class="btn danger">
+            🗑 X&oacute;a
+           </button>
+          </form>
+         </div>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

@@ -1,0 +1,112 @@
+<div class="sidebar admin-shell-sidebar" th:fragment="sidebar">
+ <div class="logo">
+  <div class="icon">
+   🎓
+  </div>
+  <h2>
+   HỆ THỐNG
+   <br/>
+   QUẢN L&Yacute; HỒ SƠ X&Eacute;T TUYỂN
+  </h2>
+  <p th:text="${session.currentUser != null and session.currentUser.roleId == 2 ? 'C&aacute;n bộ x&eacute;t tuyển' : 'Quản trị hệ thống'}">
+   Quản trị hệ thống
+  </p>
+ </div>
+ <ul class="menu">
+  <li>
+   <a href="/admin/dashboard" th:classappend="${tabId == 'dashboard' ? ' active' : ''}">
+    🏠 &nbsp; Tổng quan
+   </a>
+  </li>
+  <li class="group" th:if="${session.currentUser != null and session.currentUser.roleId == 1}">
+   QUẢN TRỊ HỆ THỐNG
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 1}">
+   <a href="/admin/users">
+    👥 &nbsp; Quản l&yacute; t&agrave;i khoản
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 1}">
+   <a href="/admin/sinh-vien">
+    🎓 &nbsp; Sinh vi&ecirc;n
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 1}">
+   <a href="/admin/nganh">
+    📚 &nbsp; Ng&agrave;nh &dstrok;&agrave;o tạo
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 1}">
+   <a href="/admin/chitieu">
+    📊 &nbsp; Chỉ ti&ecirc;u
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 1}">
+   <a href="/admin/phuong-thuc">
+    📝 &nbsp; Phương thức x&eacute;t tuyển
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 1}">
+   <a href="/admin/thong-bao">
+    🔔 &nbsp; Th&ocirc;ng b&aacute;o hệ thống
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 1}">
+   <a href="/admin/nhat-ky" th:classappend="${tabId == 'nhatky' ? ' active' : ''}">
+    🕘 &nbsp; Nhật k&yacute; hệ thống
+   </a>
+  </li>
+  <li class="group" th:if="${session.currentUser != null and session.currentUser.roleId == 2}">
+   NGHIỆP VỤ X&Eacute;T TUYỂN
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 2}">
+   <a href="/admin/duyet-ho-so" th:classappend="${tabId == 'hoso' ? ' active' : ''}">
+    📁 &nbsp; Hồ sơ x&eacute;t tuyển
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 2}">
+   <a href="/admin/duyet-ho-so">
+    ✅ &nbsp; Tiếp nhận &amp; ph&ecirc; duyệt
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 2}">
+   <a href="/admin/nguyen-vong" th:classappend="${tabId == 'nguyenvong' ? ' active' : ''}">
+    ⭐ &nbsp; Nguyện vọng
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 2}">
+   <a href="/admin/minh-chung" th:classappend="${tabId == 'minhchung' ? ' active' : ''}">
+    📎 &nbsp; Minh chứng
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 2}">
+   <a href="/admin/diem" th:classappend="${tabId == 'diem' ? ' active' : ''}">
+    🧮 &nbsp; &Dstrok;iểm x&eacute;t tuyển
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 2}">
+   <a href="/admin/ket-qua" th:classappend="${tabId == 'ketqua' ? ' active' : ''}">
+    🏆 &nbsp; Kết quả x&eacute;t tuyển
+   </a>
+  </li>
+  <li th:if="${session.currentUser != null and session.currentUser.roleId == 2}">
+   <a href="/canbo/nhap-hoc" th:classappend="${tabId == 'nhaphoc' ? ' active' : ''}">
+    🏫 &nbsp; Nhập học
+   </a>
+  </li>
+  <li>
+   <a href="/admin/thong-ke" th:classappend="${tabId == 'thongke' ? ' active' : ''}">
+    📈 &nbsp; Thống k&ecirc;
+   </a>
+  </li>
+  <li>
+   <a href="/trang-chu">
+    &larrhk;️ &nbsp; Về trang chủ
+   </a>
+  </li>
+ </ul>
+ <a class="logout" href="/logout">
+  🚪 &nbsp; &Dstrok;&abreve;ng xuất
+ </a>
+</div>
+

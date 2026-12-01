@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Minh chứng
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+  <style>
+body {
+    background:#fff7fa;
+    color:#263044
+}
+.main {
+    margin-left:250px;
+    padding:28px;
+    max-width:1500px
+}
+.panel {
+    background:#fff;
+    border:1px solid #f5c2d8;
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 7px 22px rgba(190,24,93,.06)
+}
+.page-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:-4px 0 22px
+}
+.page-head h1 {
+    margin:0;
+    color:#be185d;
+    font-size:28px
+}
+.user {
+    color:#475569
+}
+.table-wrap {
+    overflow:auto
+}
+table {
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    min-width:900px
+}
+th,td {
+    padding:14px 13px;
+    border-bottom:1px solid #f3d9e4;
+    text-align:left;
+    vertical-align:middle
+}
+th {
+    background:#fff0f5;
+    color:#9f1239;
+    font-weight:700
+}
+th:first-child {
+    border-radius:12px 0 0 0
+}
+th:last-child {
+    border-radius:0 12px 0 0
+}
+.file-list {
+    display:flex;
+    flex-direction:column;
+    gap:8px
+}
+.file-item {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:9px 11px;
+    background:#fff7fa;
+    border:1px solid #f7d5e4;
+    border-radius:10px
+}
+.file-name {
+    font-weight:600;
+    color:#334155
+}
+.file-meta {
+    font-size:12px;
+    color:#64748b;
+    margin-top:2px
+}
+.actions {
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap
+}
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    border-radius:9px;
+    padding:8px 12px;
+    text-decoration:none;
+    font-weight:700;
+    cursor:pointer
+}
+.view {
+    background:#fff0f7;
+    color:#be185d
+}
+.danger {
+    background:#fee2e2;
+    color:#b91c1c
+}
+.count {
+    display:inline-flex;
+    min-width:30px;
+    height:30px;
+    padding:0 9px;
+    align-items:center;
+    justify-content:center;
+    border-radius:999px;
+    background:#fce7f3;
+    color:#be185d;
+    font-weight:800
+}
+.empty {
+    text-align:center;
+    padding:36px;
+    color:#64748b
+}
+@media(max-width:900px) {
+    .main {
+        margin-left:0;
+        padding:16px
+    }
+    .page-head {
+        align-items:flex-start;
+        gap:12px
+    }
+    .page-head h1 {
+        font-size:24px
+    }
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="page-head">
+    <h1>
+     📎 Minh chứng
+    </h1>
+    <div class="user">
+     👤
+     <b th:text="${session.currentUser.username}">
+      canbo
+     </b>
+    </div>
+   </header>
+   <div class="alert alert-success" th:if="${param.success}">
+    &checkmark; &Dstrok;&atilde; cập nhật.
+   </div>
+   <section class="panel">
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th style="width:70px">
+         STT
+        </th>
+        <th style="width:110px">
+         Hồ sơ
+        </th>
+        <th style="width:190px">
+         Th&iacute; sinh
+        </th>
+        <th>
+         Minh chứng &dstrok;&atilde; nộp
+        </th>
+        <th style="width:100px">
+         Số lượng
+        </th>
+        <th style="width:180px">
+         Thao t&aacute;c
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,iter : ${items}">
+        <td th:text="${iter.index + 1}">
+         1
+        </td>
+        <td>
+         <b th:text="${'HS' + x.hoSoId}">
+          HS1
+         </b>
+        </td>
+        <td th:text="${x.hoTen}">
+         Mai Thị Hoa
+        </td>
+        <td>
+         <div class="file-list">
+          <div class="file-item" th:each="f : ${x.files}">
+           <div>
+            <div class="file-name" th:text="${f.tenMinhChung}">
+             CCCD.jpg
+            </div>
+            <div class="file-meta" th:text="${f.mimeType + ' &middot; ' + f.kichThuoc + ' bytes'}">
+             image/jpeg &middot; 0 bytes
+            </div>
+           </div>
+           <div class="actions">
+            <a class="btn view" target="_blank" th:href="@{'/minh-chung/file/' + ${f.minhChungId}}">
+             👁 Xem
+            </a>
+            <form method="post" onsubmit="return confirm('X&oacute;a minh chứng n&agrave;y?')" th:action="@{'/admin/minh-chung/delete/' + ${f.minhChungId}}">
+             <button class="btn danger" type="submit">
+              🗑 X&oacute;a
+             </button>
+            </form>
+           </div>
+          </div>
+         </div>
+        </td>
+        <td>
+         <span class="count" th:text="${#lists.size(x.files)}">
+          2
+         </span>
+        </td>
+        <td>
+         <a class="btn view" th:href="@{'/admin/duyet-ho-so/' + ${x.hoSoId}}">
+          👁 Xem hồ sơ
+         </a>
+        </td>
+       </tr>
+       <tr th:if="${#lists.isEmpty(items)}">
+        <td class="empty" colspan="6">
+         Chưa c&oacute; minh chứng.
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

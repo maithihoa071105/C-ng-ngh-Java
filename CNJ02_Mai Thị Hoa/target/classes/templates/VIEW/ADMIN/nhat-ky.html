@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Nhật k&yacute; hệ thống - CNJ02
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+  <style>
+:root {
+    --pink:#e91e63;
+    --pink-dark:#c2185b;
+    --pink-soft:#fff0f6;
+    --line:#f2c9d9;
+    --text:#30262b;
+    --muted:#82757b
+}
+* {
+    box-sizing:border-box
+}
+body {
+    margin:0;
+    background:linear-gradient(180deg,#fff7fa 0%,#fff 55%);
+    color:var(--text);
+    font-family:Inter,Arial,Helvetica,sans-serif
+}
+.main {
+    margin-left:250px;
+    padding:26px 30px 38px;
+    min-height:100vh
+}
+.hero {
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:24px 26px;
+    box-shadow:0 10px 30px rgba(194,24,91,.08);
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    align-items:center
+}
+.hero-left {
+    display:flex;
+    align-items:center;
+    gap:16px
+}
+.hero-icon {
+    width:54px;
+    height:54px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#f8bbd0,#f06292);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    box-shadow:0 8px 20px rgba(233,30,99,.22)
+}
+.hero h1 {
+    margin:0;
+    color:var(--pink-dark);
+    font-size:30px;
+    font-weight:900
+}
+.hero p {
+    margin:7px 0 0;
+    color:var(--muted);
+    font-size:14px
+}
+.server-time {
+    min-width:250px;
+    text-align:right
+}
+.server-time .label {
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:#a15b75;
+    font-weight:800
+}
+.server-time .time {
+    margin-top:5px;
+    font-weight:800;
+    color:#5d3d49;
+    font-size:16px
+}
+.live {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:7px;
+    padding:6px 10px;
+    border-radius:999px;
+    background:#ecfdf3;
+    border:1px solid #bbf7d0;
+    color:#15803d;
+    font-size:12px;
+    font-weight:800
+}
+.dot {
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#22c55e;
+    box-shadow:0 0 0 4px rgba(34,197,94,.12)
+}
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+    margin:18px 0
+}
+.stat {
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:19px 18px;
+    box-shadow:0 8px 22px rgba(194,24,91,.06);
+    display:flex;
+    align-items:center;
+    gap:14px
+}
+.stat-icon {
+    width:44px;
+    height:44px;
+    border-radius:13px;
+    background:var(--pink-soft);
+    color:var(--pink-dark);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px
+}
+.stat .n {
+    font-size:28px;
+    font-weight:900;
+    color:var(--pink-dark);
+    line-height:1
+}
+.stat .l {
+    margin-top:6px;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:600
+}
+.toolbar-card {
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px;
+    box-shadow:0 8px 22px rgba(194,24,91,.05);
+    margin-bottom:18px
+}
+.toolbar {
+    display:grid;
+    grid-template-columns:1.4fr .6fr auto auto;
+    gap:10px
+}
+.field {
+    height:44px;
+    border:1px solid #efc4d4;
+    border-radius:12px;
+    padding:0 13px;
+    outline:none;
+    background:#fff
+}
+.field:focus {
+    border-color:#f06292;
+    box-shadow:0 0 0 3px rgba(240,98,146,.10)
+}
+.btn {
+    height:44px;
+    border-radius:12px;
+    padding:0 17px;
+    border:1px solid transparent;
+    font-weight:800;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px
+}
+.btn-primary {
+    background:linear-gradient(135deg,#ec407a,#d81b60);
+    color:#fff;
+    box-shadow:0 7px 14px rgba(216,27,96,.18)
+}
+.btn-light {
+    background:#fff;
+    color:var(--pink-dark);
+    border-color:#efbfd2
+}
+.view-note {
+    margin-top:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12px;
+    color:var(--muted)
+}
+.history-badge {
+    padding:6px 9px;
+    border-radius:999px;
+    background:#fff7ed;
+    color:#9a3412;
+    border:1px solid #fed7aa;
+    font-weight:800
+}
+.table-card {
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:0 8px 22px rgba(194,24,91,.06);
+    overflow:hidden
+}
+.table-head {
+    padding:15px 18px;
+    border-bottom:1px solid #f4dbe5;
+    display:flex;
+    justify-content:space-between;
+    align-items:center
+}
+.table-head h2 {
+    font-size:17px;
+    margin:0;
+    color:#53313e
+}
+.table-wrap {
+    overflow:auto
+}
+table {
+    width:100%;
+    min-width:1050px;
+    border-collapse:separate;
+    border-spacing:0
+}
+th,td {
+    padding:13px 12px;
+    border-bottom:1px solid #f5e2e8;
+    text-align:left;
+    vertical-align:middle
+}
+thead th {
+    background:#fff8fb;
+    color:#9f174c;
+    font-size:12px;
+    position:sticky;
+    top:0;
+    z-index:1
+}
+tbody tr:hover td {
+    background:#fffafd
+}
+.id {
+    font-weight:800;
+    color:#795264
+}
+.hs {
+    font-weight:800;
+    color:#5f4250
+}
+.user {
+    font-weight:700
+}
+.role {
+    display:inline-flex;
+    padding:5px 9px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:900
+}
+.role-admin {
+    background:#fce7f3;
+    color:#9d174d
+}
+.role-staff {
+    background:#fef3c7;
+    color:#92400e
+}
+.role-user {
+    background:#dbeafe;
+    color:#1d4ed8
+}
+.role-system {
+    background:#f3f4f6;
+    color:#4b5563
+}
+.action {
+    font-weight:900;
+    color:#5b3344
+}
+.detail {
+    color:#6f6067;
+    white-space:normal;
+    min-width:240px
+}
+.date,.time {
+    white-space:nowrap;
+    color:#5a4850;
+    font-variant-numeric:tabular-nums
+}
+.time {
+    font-weight:800
+}
+.empty {
+    text-align:center;
+    padding:40px;
+    color:#93858b
+}
+@media(max-width:1100px) {
+    .stats {
+        grid-template-columns:repeat(2,1fr)
+    }
+    .toolbar {
+        grid-template-columns:1fr 1fr
+    }
+    .server-time {
+        min-width:190px
+    }
+    .main {
+        margin-left:0
+    }
+}
+@media(max-width:700px) {
+    .stats {
+        grid-template-columns:1fr
+    }
+    .hero {
+        align-items:flex-start
+    }
+    .server-time {
+        text-align:left
+    }
+    .toolbar {
+        grid-template-columns:1fr
+    }
+    .main {
+        padding:16px
+    }
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <section class="hero">
+    <div class="hero-left">
+     <div class="hero-icon">
+      🕘
+     </div>
+     <div>
+      <h1>
+       Nhật k&yacute; hệ thống
+      </h1>
+      <p>
+       Lịch sử thao t&aacute;c &dstrok;ược ghi trực tiếp từ c&aacute;c hoạt &dstrok;ộng trong hệ thống.
+      </p>
+      <div class="live">
+       <span class="dot">
+       </span>
+       <span>
+        &Dstrok;ang theo d&otilde;i hoạt &dstrok;ộng
+       </span>
+      </div>
+     </div>
+    </div>
+    <div class="server-time">
+     <div class="label">
+      Thời gian MySQL
+     </div>
+     <div class="time" th:text="${serverNow}">
+      26/09/2026 16:48:00
+     </div>
+    </div>
+   </section>
+   <section class="stats">
+    <div class="stat">
+     <div class="stat-icon">
+      ▣
+     </div>
+     <div>
+      <div class="n" th:text="${totalLogs}">
+       0
+      </div>
+      <div class="l">
+       Tổng nhật k&yacute; &dstrok;&atilde; ph&aacute;t sinh
+      </div>
+     </div>
+    </div>
+    <div class="stat">
+     <div class="stat-icon">
+      ◷
+     </div>
+     <div>
+      <div class="n" th:text="${todayLogs}">
+       0
+      </div>
+      <div class="l">
+       Hoạt &dstrok;ộng h&ocirc;m nay
+      </div>
+     </div>
+    </div>
+    <div class="stat">
+     <div class="stat-icon">
+      &rarrhk;
+     </div>
+     <div>
+      <div class="n" th:text="${loginLogs}">
+       0
+      </div>
+      <div class="l">
+       Lượt &dstrok;&abreve;ng nhập
+      </div>
+     </div>
+    </div>
+    <div class="stat">
+     <div class="stat-icon">
+      &checkmark;
+     </div>
+     <div>
+      <div class="n" th:text="${processingLogs}">
+       0
+      </div>
+      <div class="l">
+       Lượt xử l&yacute; hồ sơ
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="toolbar-card">
+    <form action="/admin/nhat-ky" class="toolbar" method="get">
+     <input class="field" name="keyword" placeholder="T&agrave;i khoản / h&agrave;nh &dstrok;ộng / m&atilde; hồ sơ" th:value="${keyword}"/>
+     <select class="field" name="year">
+      <option value="">
+       N&abreve;m hiện tại
+      </option>
+      <option th:selected="${year == 2026}" value="2026">
+       2026
+      </option>
+     </select>
+     <button class="btn btn-primary" type="submit">
+      🔎 Lọc
+     </button>
+     <a class="btn btn-light" th:href="@{/admin/nhat-ky}">
+      &orarr; Hiện tại
+     </a>
+    </form>
+    <div class="view-note">
+     <span th:if="${false}">
+     </span>
+     <span th:if="${true}">
+      &Dstrok;ang xem c&aacute;c hoạt &dstrok;ộng &dstrok;&atilde; xảy ra &dstrok;ến thời &dstrok;iểm hiện tại.
+     </span>
+     <span class="history-badge" th:if="${false}">
+     </span>
+    </div>
+   </section>
+   <section class="table-card">
+    <div class="table-head">
+     <h2>
+      Hoạt &dstrok;ộng gần nhất
+     </h2>
+     <span style="color:#8b6d78;font-size:12px">
+      Sắp xếp mới nhất trước
+     </span>
+    </div>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         ID
+        </th>
+        <th>
+         Hồ sơ
+        </th>
+        <th>
+         T&agrave;i khoản
+        </th>
+        <th>
+         Quyền
+        </th>
+        <th>
+         H&agrave;nh &dstrok;ộng
+        </th>
+        <th>
+         Ng&agrave;y
+        </th>
+        <th>
+         Giờ
+        </th>
+        <th>
+         Chi tiết
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x:${items}">
+        <td class="id" th:text="${x.log_id}">
+         1
+        </td>
+        <td class="hs" th:text="${x.ho_so_id==null?'HỆ THỐNG':'HS'+x.ho_so_id}">
+         HS1
+        </td>
+        <td class="user" th:text="${x.username}">
+         admin
+        </td>
+        <td>
+         <span th:class="${x.role_name=='ROLE_ADMIN'?'role role-admin':(x.role_name=='ROLE_STAFF'?'role role-staff':(x.role_name=='ROLE_USER'?'role role-user':'role role-system'))}" th:text="${x.role_name==''?'SYSTEM':x.role_name}">
+          ROLE_ADMIN
+         </span>
+        </td>
+        <td class="action" th:text="${x.hanh_dong}">
+         &Dstrok;&Abreve;NG NHẬP
+        </td>
+        <td class="date" th:text="${x.ngay_hien_thi}">
+         26/09/2026
+        </td>
+        <td class="time" th:text="${x.gio_hien_thi}">
+         16:30:00
+        </td>
+        <td class="detail" th:text="${x.chi_tiet}">
+         T&agrave;i khoản &dstrok;&abreve;ng nhập th&agrave;nh c&ocirc;ng.
+        </td>
+       </tr>
+       <tr th:if="${#lists.isEmpty(items)}">
+        <td class="empty" colspan="8">
+         Chưa c&oacute; nhật k&yacute; ph&ugrave; hợp.
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

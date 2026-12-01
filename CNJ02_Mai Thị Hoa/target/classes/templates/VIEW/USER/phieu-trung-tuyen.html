@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Phiếu tr&uacute;ng tuyển - CNJ02
+  </title>
+  <link rel="stylesheet" th:href="@{/css/user-portal.css}"/>
+  <style>
+body {
+    margin:0;
+    background:#fff5f9;
+    color:#2d2030;
+    font-family:Arial,Helvetica,sans-serif
+}
+.ticket {
+    max-width:980px;
+    margin:35px auto;
+    background:#fff;
+    border:2px solid #ec4899;
+    border-radius:22px;
+    padding:42px;
+    box-shadow:0 14px 35px rgba(190,24,93,.12)
+}
+.school {
+    text-align:center;
+    color:#be123c;
+    font-weight:800;
+    font-size:18px;
+    text-transform:uppercase
+}
+.title {
+    text-align:center;
+    color:#be123c;
+    font-size:32px;
+    font-weight:900;
+    margin:12px 0 8px
+}
+.sub {
+    text-align:center;
+    color:#777
+}
+.line {
+    height:1px;
+    background:#f3c2d8;
+    margin:22px 0
+}
+.grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px
+}
+.info {
+    background:#fff8fb;
+    border:1px solid #f4c9dc;
+    border-radius:13px;
+    padding:14px 16px
+}
+.label {
+    font-size:12px;
+    color:#9f174c;
+    font-weight:700;
+    text-transform:uppercase;
+    margin-bottom:6px
+}
+.value {
+    font-size:16px;
+    font-weight:700;
+    min-height:20px
+}
+.score-wrap {
+    text-align:center;
+    padding:18px 0
+}
+.score {
+    font-size:42px;
+    font-weight:900;
+    color:#be123c
+}
+.status {
+    display:inline-block;
+    margin-top:10px;
+    background:#dcfce7;
+    color:#166534;
+    border:1px solid #86efac;
+    border-radius:999px;
+    padding:7px 14px;
+    font-weight:800
+}
+.subject-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px
+}
+.subject {
+    background:#fff8fb;
+    border:1px solid #f4c9dc;
+    border-radius:12px;
+    padding:12px 14px
+}
+.actions {
+    text-align:center;
+    margin-top:28px
+}
+.btn {
+    display:inline-block;
+    padding:11px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:700;
+    border:1px solid transparent;
+    margin:4px;
+    cursor:pointer
+}
+.btn-primary {
+    background:#e11d48;
+    color:#fff
+}
+.btn-outline {
+    background:#fff;
+    color:#be123c;
+    border-color:#ec4899
+}
+.sign {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    text-align:center;
+    margin-top:55px;
+    gap:30px
+}
+@media(max-width:700px) {
+    .ticket {
+        margin:10px;
+        padding:20px
+    }
+    .grid,.subject-grid,.sign {
+        grid-template-columns:1fr
+    }
+    .title {
+        font-size:26px
+    }
+}
+@media print {
+    body {
+        background:#fff
+    }
+    .ticket {
+        margin:0;
+        max-width:none;
+        box-shadow:none
+    }
+    .actions {
+        display:none!important
+    }
+}
+  </style>
+ </head>
+ <body>
+  <div class="ticket">
+   <div class="school">
+    HỆ THỐNG QUẢN L&Yacute; HỒ SƠ X&Eacute;T TUYỂN
+   </div>
+   <div class="title">
+    PHIẾU TR&Uacute;NG TUYỂN
+   </div>
+   <div class="sub">
+    C&abreve;n cứ kết quả x&eacute;t tuyển &dstrok;ược lưu trong cơ sở dữ liệu tuyển sinh
+   </div>
+   <div class="line">
+   </div>
+   <div class="grid">
+    <div class="info">
+     <div class="label">
+      Họ v&agrave; t&ecirc;n
+     </div>
+     <div class="value" th:text="${result.ho_ten}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      CCCD
+     </div>
+     <div class="value" th:text="${result.cccd}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      Ng&agrave;y sinh
+     </div>
+     <div class="value" th:text="${result.ngay_sinh}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      Giới t&iacute;nh
+     </div>
+     <div class="value" th:text="${result.gioi_tinh}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      Trường THPT
+     </div>
+     <div class="value" th:text="${result.truong_thpt}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      &Dstrok;ịa chỉ
+     </div>
+     <div class="value" th:text="${result.dia_chi}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      M&atilde; ng&agrave;nh
+     </div>
+     <div class="value" th:text="${result.ma_nganh}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      Ng&agrave;nh tr&uacute;ng tuyển
+     </div>
+     <div class="value" th:text="${result.ten_nganh}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      Khoa
+     </div>
+     <div class="value" th:text="${result.khoa}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      Phương thức x&eacute;t tuyển
+     </div>
+     <div class="value" th:text="${result.ten_phuong_thuc}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      Tổ hợp
+     </div>
+     <div class="value" th:text="${result.to_hop}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      Ng&agrave;y cập nhật kết quả
+     </div>
+     <div class="value" th:text="${result.ngay_cap_nhat}">
+      -
+     </div>
+    </div>
+   </div>
+   <div class="line">
+   </div>
+   <div class="label">
+    TH&Ocirc;NG TIN NHẬP HỌC
+   </div>
+   <div class="grid" style="margin-top:10px">
+    <div class="info">
+     <div class="label">
+      Cơ sở
+     </div>
+     <div class="value" th:text="${result.co_so != null ? result.co_so : 'Chưa &dstrok;ược ph&acirc;n'}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      &Dstrok;ịa &dstrok;iểm
+     </div>
+     <div class="value" th:text="${result.dia_diem != null ? result.dia_diem : 'Chưa &dstrok;ược ph&acirc;n'}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      &Dstrok;ịa chỉ
+     </div>
+     <div class="value" th:text="${result.dia_chi != null ? result.dia_chi : 'Chưa cập nhật'}">
+      -
+     </div>
+    </div>
+    <div class="info">
+     <div class="label">
+      Ng&agrave;y / giờ
+     </div>
+     <div class="value">
+      <span th:text="${result.ngay_nhap_hoc != null ? result.ngay_nhap_hoc : 'Chưa cập nhật'}">
+       -
+      </span>
+      <span th:text="${result.khung_gio != null ? result.khung_gio : ''}">
+      </span>
+     </div>
+    </div>
+   </div>
+   <div class="line">
+   </div>
+   <div class="score-wrap">
+    <div class="label">
+     &Dstrok;iểm x&eacute;t tuyển
+    </div>
+    <div class="score" th:text="${result.diem_xet_tuyen}">
+     0.00
+    </div>
+    <div class="status">
+     TR&Uacute;NG TUYỂN
+    </div>
+   </div>
+   <div class="line">
+   </div>
+   <div class="label">
+    &Dstrok;iểm th&agrave;nh phần
+   </div>
+   <div class="subject-grid">
+    <div class="subject" th:each="s:${result.scores}">
+     <span th:text="${s.ten_mon}">
+      M&ocirc;n
+     </span>
+     <strong style="float:right" th:text="${s.diem_so}">
+      0.00
+     </strong>
+    </div>
+   </div>
+   <div class="sign">
+    <div>
+     <b>
+      Th&iacute; sinh
+     </b>
+     <br/>
+     <span style="color:#777">
+      K&yacute; v&agrave; ghi r&otilde; họ t&ecirc;n
+     </span>
+    </div>
+    <div>
+     <b>
+      Hệ thống tuyển sinh
+     </b>
+     <br/>
+     <span style="color:#777">
+      X&aacute;c nhận &dstrok;iện tử
+     </span>
+    </div>
+   </div>
+   <div class="actions">
+    <button class="btn btn-primary" onclick="window.print()">
+     🖨 In phiếu tr&uacute;ng tuyển
+    </button>
+    <a class="btn btn-outline" th:href="@{/nhap-hoc}">
+     🏫 Th&ocirc;ng tin nhập học
+    </a>
+    <a class="btn btn-outline" th:href="@{/ket-qua}">
+     &larr; Quay lại kết quả
+    </a>
+   </div>
+  </div>
+ </body>
+</html>
+

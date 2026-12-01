@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Kết quả x&eacute;t tuyển
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+  <style>
+body {
+    background:#fff7fa;
+    color:#263044
+}
+.main {
+    margin-left:250px;
+    padding:28px;
+    max-width:1500px
+}
+.panel {
+    background:#fff;
+    border:1px solid #f5c2d8;
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 7px 22px rgba(190,24,93,.06)
+}
+.hero {
+    background:linear-gradient(135deg,#fff,#fff0f6)
+}
+.hint {
+    color:#64748b;
+    font-size:13px
+}
+.badge2 {
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:999px;
+    font-weight:800;
+    background:#ecfdf5;
+    color:#047857
+}
+.badge-no {
+    background:#fef2f2;
+    color:#b91c1c
+}
+table {
+    width:100%;
+    border-collapse:collapse
+}
+th,td {
+    padding:12px;
+    border-bottom:1px solid #f3d9e4;
+    text-align:left
+}
+th {
+    background:#fff0f5;
+    color:#9f1239
+}
+.btn {
+    border:0;
+    border-radius:9px;
+    padding:9px 14px;
+    text-decoration:none
+}
+.edit {
+    background:#fff1f7;
+    color:#be185d
+}
+.primary {
+    background:#e11d5b;
+    color:#fff
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="top" style="margin:-28px -28px 24px">
+    <div>
+     <h1>
+      Kết quả x&eacute;t tuyển
+     </h1>
+     <p class="hint">
+      Kết quả &dstrok;ược tạo từ hồ sơ &dstrok;&atilde; duyệt, &dstrok;iểm x&eacute;t tuyển, nguyện vọng v&agrave; chỉ ti&ecirc;u.
+     </p>
+    </div>
+    <div>
+     👤
+     <b th:text="${session.currentUser.username}">
+      canbo
+     </b>
+    </div>
+   </header>
+   <a class="btn primary" href="/admin/duyet-ho-so" style="display:inline-block;margin-bottom:18px">
+    📁 Quay lại hồ sơ x&eacute;t tuyển
+   </a>
+   <section class="panel">
+    <h2>
+     Danh s&aacute;ch kết quả
+    </h2>
+    <div style="overflow:auto">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         STT
+        </th>
+        <th>
+         Hồ sơ
+        </th>
+        <th>
+         Ng&agrave;nh
+        </th>
+        <th>
+         &Dstrok;iểm XT
+        </th>
+        <th>
+         Kết quả
+        </th>
+        <th>
+         Cập nhật
+        </th>
+        <th>
+         Thao t&aacute;c
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,iter:${items}">
+        <td th:text="${iter.index+1}">
+         1
+        </td>
+        <td>
+         <b th:text="${'HS'+x.hoSoId}">
+          HS1
+         </b>
+        </td>
+        <td>
+         <b th:text="${x.ma_nganh}">
+          CNTT
+         </b>
+         <br/>
+         <span class="hint" th:text="${x.ten_nganh}">
+          C&ocirc;ng nghệ th&ocirc;ng tin
+         </span>
+        </td>
+        <td>
+         <b th:text="${x.diemXetTuyen}">
+          25
+         </b>
+        </td>
+        <td>
+         <span class="badge2" th:classappend="${x.trangThaiKetQua == 'KHONG_TRUNG_TUYEN' ? ' badge-no' : ''}" th:text="${x.trangThaiKetQua}">
+          TRUNG_TUYEN
+         </span>
+        </td>
+        <td th:text="${x.ngayCapNhat}">
+         -
+        </td>
+        <td>
+         <a class="btn edit" th:href="@{'/admin/duyet-ho-so/'+${x.hoSoId}}">
+          👁 Xem hồ sơ
+         </a>
+        </td>
+       </tr>
+       <tr th:if="${#lists.isEmpty(items)}">
+        <td colspan="7" style="text-align:center;padding:35px;color:#64748b">
+         Chưa c&oacute; kết quả. Kết quả sẽ xuất hiện sau khi c&aacute;n bộ duyệt hồ sơ &dstrok;ủ &dstrok;iều kiện.
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

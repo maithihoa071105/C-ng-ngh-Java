@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   &Dstrok;&abreve;ng k&yacute; t&agrave;i khoản
+  </title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+.bg-pink-custom {
+    background-color: #E91E63;
+}
+.bg-pink-hover:hover {
+    background-color: #D81B60;
+}
+.text-pink-custom {
+    color: #E91E63;
+}
+.focus-pink:focus {
+    border-color: #E91E63;
+    box-shadow: 0 0 0 1px #E91E63;
+}
+  </style>
+ </head>
+ <body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+  <!-- ========================================================= -->
+  <!-- KHUNG ĐĂNG KÝ -->
+  <!-- ========================================================= -->
+  <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl overflow-hidden border border-gray-200">
+   <!-- ===================================================== -->
+   <!-- THANH TIÊU ĐỀ -->
+   <!-- ===================================================== -->
+   <div class="bg-white px-4 py-2 flex justify-between items-center border-b border-gray-200">
+    <div class="flex items-center space-x-2 text-sm text-gray-600">
+     <i class="fa-solid fa-user-plus text-pink-custom">
+     </i>
+     <span class="font-medium">
+      &Dstrok;&abreve;ng k&yacute; t&agrave;i khoản
+     </span>
+    </div>
+    <div class="flex items-center space-x-3 text-gray-400 text-xs">
+     <button class="hover:text-gray-600" type="button">
+      <i class="fa-solid fa-minus">
+      </i>
+     </button>
+     <button class="hover:text-gray-600" type="button">
+      <i class="fa-regular fa-square">
+      </i>
+     </button>
+     <button class="hover:text-red-500" type="button">
+      <i class="fa-solid fa-xmark">
+      </i>
+     </button>
+    </div>
+   </div>
+   <!-- ===================================================== -->
+   <!-- NỘI DUNG -->
+   <!-- ===================================================== -->
+   <div class="p-8">
+    <!-- TIÊU ĐỀ -->
+    <h3 class="text-pink-custom font-bold text-xl text-center mb-6 tracking-wide">
+     &Dstrok;&Abreve;NG K&Yacute; T&Agrave;I KHOẢN SINH VI&Ecirc;N
+    </h3>
+    <!-- ================================================= -->
+    <!-- BÁO LỖI -->
+    <!-- ================================================= -->
+    <div class="mb-5 p-3 bg-red-100 text-red-700 text-xs rounded border border-red-200" th:if="${errorRegister}">
+     <i class="fa-solid fa-circle-exclamation mr-1">
+     </i>
+     <span th:text="${errorRegister}">
+      C&oacute; lỗi xảy ra!
+     </span>
+    </div>
+    <!-- ================================================= -->
+    <!-- FORM -->
+    <!-- ================================================= -->
+    <form class="space-y-5" method="post" th:action="@{/register}">
+     <!-- ================================================= -->
+     <!-- CHIA 2 CỘT -->
+     <!-- ================================================= -->
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+      <!-- ============================================= -->
+      <!-- CỘT TRÁI -->
+      <!-- THÔNG TIN SINH VIÊN -->
+      <!-- ============================================= -->
+      <div class="space-y-4">
+       <!-- HỌ TÊN -->
+       <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1">
+         Họ v&agrave; t&ecirc;n
+         <span class="text-red-500">
+          *
+         </span>
+        </label>
+        <div class="relative">
+         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+          <i class="fa-regular fa-user">
+          </i>
+         </span>
+         <input class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm" name="hoTen" placeholder="Nhập họ v&agrave; t&ecirc;n" required="" type="text"/>
+        </div>
+       </div>
+       <!-- NGÀY SINH -->
+       <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1">
+         Ng&agrave;y sinh
+        </label>
+        <input class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm text-gray-600" name="ngaySinh" type="date"/>
+       </div>
+       <!-- GIỚI TÍNH -->
+       <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-2">
+         Giới t&iacute;nh
+        </label>
+        <div class="flex items-center space-x-8 text-sm text-gray-700">
+         <label class="flex items-center cursor-pointer">
+          <input checked="" class="mr-2 text-pink-custom focus:ring-pink-500" name="gioiTinh" type="radio" value="Nam"/>
+          Nam
+         </label>
+         <label class="flex items-center cursor-pointer">
+          <input class="mr-2 text-pink-custom focus:ring-pink-500" name="gioiTinh" type="radio" value="Nữ"/>
+          Nữ
+         </label>
+        </div>
+       </div>
+       <!-- CCCD -->
+       <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1">
+         CCCD/CMND
+         <span class="text-red-500">
+          *
+         </span>
+        </label>
+        <div class="relative">
+         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+          <i class="fa-solid fa-id-card">
+          </i>
+         </span>
+         <input class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm" name="cccd" placeholder="Nhập số CCCD/CMND" required="" type="text"/>
+        </div>
+       </div>
+       <!-- EMAIL -->
+       <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1">
+         Email
+         <span class="text-red-500">
+          *
+         </span>
+        </label>
+        <div class="relative">
+         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+          <i class="fa-regular fa-envelope">
+          </i>
+         </span>
+         <input class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm" name="email" placeholder="example@gmail.com" required="" type="email"/>
+        </div>
+       </div>
+       <!-- SỐ ĐIỆN THOẠI -->
+       <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1">
+         Số &dstrok;iện thoại
+         <span class="text-red-500">
+          *
+         </span>
+        </label>
+        <div class="relative">
+         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+          <i class="fa-solid fa-phone">
+          </i>
+         </span>
+         <input class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm" name="phone" placeholder="Nhập số &dstrok;iện thoại" required="" type="text"/>
+        </div>
+       </div>
+      </div>
+      <!-- ============================================= -->
+      <!-- CỘT PHẢI -->
+      <!-- TÀI KHOẢN -->
+      <!-- ============================================= -->
+      <div class="space-y-4">
+       <!-- USERNAME -->
+       <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1">
+         T&ecirc;n &dstrok;&abreve;ng nhập
+         <span class="text-red-500">
+          *
+         </span>
+        </label>
+        <div class="relative">
+         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+          <i class="fa-solid fa-user">
+          </i>
+         </span>
+         <input autocomplete="username" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm" name="username" placeholder="Nhập t&ecirc;n &dstrok;&abreve;ng nhập" required="" type="text"/>
+        </div>
+        <p class="text-[11px] text-gray-400 mt-1">
+         T&ecirc;n &dstrok;&abreve;ng nhập từ 3-50 k&yacute; tự.
+        </p>
+       </div>
+       <!-- PASSWORD -->
+       <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1">
+         Mật khẩu
+         <span class="text-red-500">
+          *
+         </span>
+        </label>
+        <div class="relative">
+         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+          <i class="fa-solid fa-lock">
+          </i>
+         </span>
+         <input autocomplete="new-password" class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm" id="registerPassword" minlength="6" name="password" placeholder="Nhập mật khẩu" required="" type="password"/>
+         <button class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-pink-500" onclick="toggleRegisterPassword()" type="button">
+          <i class="fa-regular fa-eye" id="registerEyeIcon">
+          </i>
+         </button>
+        </div>
+        <p class="text-[11px] text-gray-400 mt-1">
+         Mật khẩu tối thiểu 6 k&yacute; tự.
+        </p>
+       </div>
+       <!-- CONFIRM PASSWORD -->
+       <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1">
+         Nhập lại mật khẩu
+         <span class="text-red-500">
+          *
+         </span>
+        </label>
+        <div class="relative">
+         <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+          <i class="fa-solid fa-lock">
+          </i>
+         </span>
+         <input autocomplete="new-password" class="w-full pl-10 pr-10 py-2 border border-gray-300 rounded focus:outline-none focus-pink text-sm" id="confirmPassword" minlength="6" name="confirmPassword" placeholder="Nhập lại mật khẩu" required="" type="password"/>
+         <button class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-pink-500" onclick="toggleConfirmPassword()" type="button">
+          <i class="fa-regular fa-eye" id="confirmEyeIcon">
+          </i>
+         </button>
+        </div>
+       </div>
+       <!-- ================================================= -->
+       <!-- THÔNG BÁO BẢO MẬT -->
+       <!-- ================================================= -->
+       <div class="bg-pink-50 border border-pink-100 rounded-lg p-4 mt-4">
+        <div class="flex items-start">
+         <i class="fa-solid fa-shield-halved text-pink-custom mt-1 mr-3">
+         </i>
+         <div>
+          <p class="text-xs font-semibold text-gray-700">
+           Bảo mật t&agrave;i khoản
+          </p>
+          <p class="text-[11px] text-gray-500 mt-1">
+           Mật khẩu của bạn sẽ &dstrok;ược
+                                    m&atilde; h&oacute;a bằng BCrypt trước
+                                    khi lưu v&agrave;o cơ sở dữ liệu.
+          </p>
+         </div>
+        </div>
+       </div>
+       <!-- ================================================= -->
+       <!-- ĐIỀU KHOẢN -->
+       <!-- ================================================= -->
+       <label class="flex items-start text-xs text-gray-600 cursor-pointer mt-4">
+        <input class="rounded border-gray-300 text-pink-custom focus:ring-pink-500 mr-2 mt-0.5" required="" type="checkbox"/>
+        <span>
+         T&ocirc;i &dstrok;ồng &yacute; với
+         <a class="text-pink-custom hover:underline" href="#">
+          &dstrok;iều khoản sử dụng
+         </a>
+         v&agrave; ch&iacute;nh s&aacute;ch bảo mật.
+        </span>
+       </label>
+      </div>
+     </div>
+     <!-- ================================================= -->
+     <!-- NÚT ĐĂNG KÝ -->
+     <!-- ================================================= -->
+     <div class="flex justify-center mt-6">
+      <button class="px-12 bg-pink-custom bg-pink-hover text-white font-medium py-2.5 rounded transition duration-200 text-sm shadow" type="submit">
+       <i class="fa-solid fa-user-plus mr-1">
+       </i>
+       &Dstrok;&abreve;ng k&yacute; t&agrave;i khoản
+      </button>
+     </div>
+    </form>
+    <!-- ================================================= -->
+    <!-- FOOTER -->
+    <!-- ================================================= -->
+    <div class="mt-7 text-center text-xs text-gray-600 border-t border-gray-200 pt-4">
+     &Dstrok;&atilde; c&oacute; t&agrave;i khoản?
+     <a class="text-pink-custom font-semibold hover:underline" th:href="@{/login}">
+      &Dstrok;&abreve;ng nhập
+     </a>
+    </div>
+   </div>
+  </div>
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT -->
+  <!-- ========================================================= -->
+  <script>
+   // =========================================================
+    // HIỆN / ẨN MẬT KHẨU
+    // =========================================================
+
+    function toggleRegisterPassword() {
+
+        const input =
+            document.getElementById("registerPassword");
+
+        const icon =
+            document.getElementById("registerEyeIcon");
+
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            icon.classList.remove("fa-eye");
+
+            icon.classList.add("fa-eye-slash");
+
+        } else {
+
+            input.type = "password";
+
+            icon.classList.remove("fa-eye-slash");
+
+            icon.classList.add("fa-eye");
+
+        }
+
+    }
+
+
+
+    // =========================================================
+    // HIỆN / ẨN NHẬP LẠI MẬT KHẨU
+    // =========================================================
+
+    function toggleConfirmPassword() {
+
+        const input =
+            document.getElementById("confirmPassword");
+
+        const icon =
+            document.getElementById("confirmEyeIcon");
+
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            icon.classList.remove("fa-eye");
+
+            icon.classList.add("fa-eye-slash");
+
+        } else {
+
+            input.type = "password";
+
+            icon.classList.remove("fa-eye-slash");
+
+            icon.classList.add("fa-eye");
+
+        }
+
+    }
+  </script>
+ </body>
+</html>
+

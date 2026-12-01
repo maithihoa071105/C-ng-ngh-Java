@@ -1,0 +1,119 @@
+/* Menu quản trị dùng chung - giữ phong cách giao diện cũ */
+.sidebar {
+    position:fixed;
+    left:0;
+    top:0;
+    width:250px;
+    height:100vh;
+    background:linear-gradient(180deg,#ec1760,#c2185b);
+    color:#fff;
+    padding:25px 15px;
+    overflow-y:auto;
+    z-index:1000
+}
+.sidebar .logo {
+    text-align:center;
+    margin-bottom:18px
+}
+.sidebar .logo .icon {
+    width:65px;
+    height:65px;
+    margin:auto;
+    border-radius:50%;
+    background:#fff;
+    color:#ec1760;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px
+}
+.sidebar .logo h2 {
+    margin-top:12px;
+    font-size:16px;
+    line-height:1.4
+}
+.sidebar .logo p {
+    margin-top:5px;
+    font-size:12px;
+    opacity:.9
+}
+.sidebar .menu {
+    list-style:none;
+    padding:0;
+    margin:0
+}
+.sidebar .menu li {
+    margin-bottom:4px
+}
+.sidebar .menu a {
+    display:block;
+    padding:9px 11px;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    transition:.2s;
+    font-size:13px
+}
+.sidebar .menu a:hover,.sidebar .menu a.active {
+    background:rgba(255,255,255,.2)
+}
+.sidebar .logout {
+    margin-top:12px;
+    display:block;
+    text-align:center;
+    padding:10px;
+    background:rgba(255,255,255,.15);
+    border-radius:8px;
+    color:#fff;
+    text-decoration:none;
+    font-size:13px
+}
+.layout {
+    min-height:100vh
+}
+.main {
+    margin-left:250px;
+    width:calc(100% - 250px)
+}
+@media(max-width:900px) {
+    .sidebar {
+        width:210px
+    }
+    .main {
+        margin-left:210px;
+        width:calc(100% - 210px)
+    }
+}
+/* ID/STT in admin tables: display-only sequential numbering is rendered by Thymeleaf loop index. */
+table th:first-child, table td:first-child {
+    white-space: nowrap;
+    text-align: center;
+}
+/* Unified admin/staff shell */
+.main {
+    margin-left:250px;
+    min-height:100vh
+}
+.main-area,.staff-main {
+    margin-left:250px;
+    min-height:100vh;
+    padding:28px
+}
+.layout {
+    min-height:100vh
+}
+.top {
+    background:#fff
+}
+.content {
+    padding:28px
+}
+.admin-shell-sidebar {
+    box-shadow:2px 0 12px rgba(0,0,0,.08)
+}
+@media(max-width:900px) {
+    .main,.main-area,.staff-main {
+        margin-left:0;
+        padding:16px
+    }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Hồ sơ của t&ocirc;i
+  </title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" th:href="@{/css/user-portal.css}"/>
+  <style>
+.detail-card {
+    border:1px solid #fbcfe8;
+    border-radius:16px;
+    background:#fff8fb;
+    padding:16px;
+    margin-top:14px
+}
+.label {
+    font-size:12px;
+    color:#64748b
+}
+.value {
+    font-weight:700;
+    color:#9f1239
+}
+.score {
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    background:#fff;
+    border:1px solid #f9a8d4;
+    border-radius:9px;
+    padding:6px 10px;
+    margin:3px
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/user-shell :: topbar}">
+  </div>
+  <div th:replace="~{VIEW/COMMON/user-shell :: sidebar}">
+  </div>
+  <main class="main-content">
+   <div class="page-card">
+    <div class="page-head">
+     <div>
+      <h2>
+       <i class="fa-regular fa-id-card me-2" style="color:#e11d48">
+       </i>
+       Hồ sơ của t&ocirc;i
+      </h2>
+      <p>
+       Dữ liệu &dstrok;ược &dstrok;ọc trực tiếp từ MySQL v&agrave; li&ecirc;n kết với to&agrave;n bộ nghiệp vụ x&eacute;t tuyển.
+      </p>
+     </div>
+     <a class="btn-pink text-decoration-none" th:href="@{/dang-ky-xet-tuyen}">
+      <i class="fa-solid fa-plus me-2">
+      </i>
+      Tạo hồ sơ
+     </a>
+    </div>
+    <div class="page-body">
+     <div class="alert alert-success" th:if="${success}">
+      <i class="fa-solid fa-circle-check me-2">
+      </i>
+      <span th:text="${success}">
+      </span>
+     </div>
+     <div class="alert alert-danger" th:if="${error}">
+      <i class="fa-solid fa-circle-exclamation me-2">
+      </i>
+      <span th:text="${error}">
+      </span>
+     </div>
+     <div class="empty" th:if="${#lists.isEmpty(applications)}">
+      <i class="fa-regular fa-folder-open fa-3x mb-3" style="color:#f9a8d4">
+      </i>
+      <h5>
+       Chưa c&oacute; hồ sơ x&eacute;t tuyển
+      </h5>
+      <p>
+       H&atilde;y tạo v&agrave; nộp hồ sơ &dstrok;ể dữ liệu &dstrok;ược lưu v&agrave;o MySQL.
+      </p>
+      <a class="btn-pink text-decoration-none" th:href="@{/dang-ky-xet-tuyen}">
+       &Dstrok;&abreve;ng k&yacute; x&eacute;t tuyển
+      </a>
+     </div>
+     <div class="detail-card" th:each="a,st:${applications}">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+       <div>
+        <div class="label">
+         HỒ SƠ
+        </div>
+        <h4 class="mb-1" style="color:#be123c" th:text="${'HS'+a.ho_so_id}">
+        </h4>
+        <div class="small-muted">
+         Ng&agrave;y nộp:
+         <span th:text="${a.ngay_nop}">
+         </span>
+        </div>
+       </div>
+       <span class="badge-status" th:classappend="${a.trang_thai=='DA_DUYET'?' status-ok':(a.trang_thai=='KHONG_DUYET' or a.trang_thai=='HUY'?' status-no':(a.trang_thai=='TIEP_NHAN' or a.trang_thai=='DANG_XU_LY'?' status-info':' status-wait'))}" th:text="${a.trang_thai=='DA_DUYET'?'&Dstrok;&Atilde; DUYỆT':(a.trang_thai=='KHONG_DUYET'?'KH&Ocirc;NG &Dstrok;ƯỢC DUYỆT':(a.trang_thai=='HUY'?'&Dstrok;&Atilde; HỦY':(a.trang_thai=='TIEP_NHAN'?'&Dstrok;&Atilde; TIẾP NHẬN':(a.trang_thai=='DANG_XU_LY'?'&Dstrok;ANG XỬ L&Yacute;':'&Dstrok;ANG CHỜ XỬ L&Yacute;'))))}">
+       </span>
+      </div>
+      <hr/>
+      <div class="row g-3">
+       <div class="col-lg-4">
+        <div class="label">
+         PHƯƠNG THỨC
+        </div>
+        <div class="value" th:text="${a.ma_phuong_thuc+' - '+a.ten_phuong_thuc}">
+        </div>
+       </div>
+       <div class="col-lg-3">
+        <div class="label">
+         TỔ HỢP
+        </div>
+        <div class="value" th:text="${a.to_hop}">
+        </div>
+       </div>
+       <div class="col-lg-5">
+        <div class="label">
+         MINH CHỨNG
+        </div>
+        <div class="value">
+         <span th:text="${a.documents}">
+          0
+         </span>
+         file
+        </div>
+       </div>
+      </div>
+      <div class="mt-3">
+       <div class="label">
+        &Dstrok;IỂM TH&Iacute; SINH &Dstrok;&Atilde; KHAI
+       </div>
+       <div class="small-muted" th:if="${#lists.isEmpty(a.scores)}">
+        Chưa c&oacute; &dstrok;iểm.
+       </div>
+       <span class="score" th:each="s:${a.scores}">
+        <b th:text="${s.ten_mon}">
+        </b>
+        :
+        <span th:text="${s.diem_so}">
+        </span>
+       </span>
+      </div>
+      <div class="mt-3">
+       <div class="label">
+        NGUYỆN VỌNG
+       </div>
+       <div class="small-muted mt-1" th:each="n:${a.aspirations}">
+        <b th:text="${'NV'+n.thu_tu_nguyen_vong}">
+        </b>
+        &middot;
+        <span th:text="${n.ma_nganh+' - '+n.ten_nganh}">
+        </span>
+        &middot;
+        <span th:text="${n.trang_thai}">
+        </span>
+       </div>
+      </div>
+      <div class="alert alert-light border mt-3 mb-0" th:if="${a.result != null}">
+       <b>
+        Kết quả:
+       </b>
+       <span th:text="${a.result.ma_nganh+' - '+a.result.ten_nganh}">
+       </span>
+       &middot; &Dstrok;iểm
+       <b th:text="${a.result.diem_xet_tuyen}">
+       </b>
+       &middot;
+       <b th:text="${a.result.trang_thai_ket_qua}">
+       </b>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+       <a class="btn btn-sm btn-outline-danger" th:href="@{'/theo-doi-ho-so/' + ${a.ho_so_id}}">
+        <i class="fa-regular fa-eye me-1">
+        </i>
+        Xem chi tiết
+       </a>
+       <a class="btn btn-sm btn-outline-secondary" th:href="@{'/dang-ky-xet-tuyen?hoSoId=' + ${a.ho_so_id}}" th:if="${a.trang_thai!='DA_DUYET'}">
+        <i class="fa-solid fa-pen me-1">
+        </i>
+        Cập nhật
+       </a>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+ </body>
+</html>
+

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Quản l&yacute; chỉ ti&ecirc;u
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-pages.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-shared.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+  <style>
+.hero {
+    background:linear-gradient(135deg,#fff,#fff0f6);
+    border:1px solid #f9c7dc;
+    border-radius:18px;
+    padding:22px
+}
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin:16px 0
+}
+.stat {
+    background:#fff;
+    border:1px solid #f7d5e3;
+    border-radius:14px;
+    padding:16px
+}
+.stat b {
+    font-size:24px;
+    color:#c2185b
+}
+.hint {
+    color:#64748b;
+    font-size:13px
+}
+.edit {
+    background:#fff1f7;
+    color:#be185d
+}
+.table-wrap {
+    overflow:auto
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="top">
+    <div>
+     <h1>
+      Quản l&yacute; chỉ ti&ecirc;u
+     </h1>
+     <p class="hint">
+      Thiết lập chỉ ti&ecirc;u theo
+      <b>
+       ng&agrave;nh + phương thức + n&abreve;m
+      </b>
+      . Dữ liệu cập nhật trực tiếp MySQL.
+     </p>
+    </div>
+    <div>
+     👤
+     <b th:text="${session.currentUser.username}">
+      admin
+     </b>
+    </div>
+   </header>
+   <section class="content">
+    <div class="notice" th:if="${param.success}">
+     &checkmark; &Dstrok;&atilde; lưu thay &dstrok;ổi v&agrave;o MySQL.
+    </div>
+    <div class="notice" style="background:#fff1f2;color:#be123c" th:if="${param.error}">
+     ⚠ Kh&ocirc;ng thể x&oacute;a bản ghi &dstrok;ang &dstrok;ược hồ sơ sử dụng.
+    </div>
+    <div class="stats">
+     <div class="stat">
+      <span>
+       Tổng chỉ ti&ecirc;u
+      </span>
+      <br/>
+      <b th:text="${totalQuota}">
+       0
+      </b>
+     </div>
+     <div class="stat">
+      <span>
+       Số ng&agrave;nh
+      </span>
+      <br/>
+      <b th:text="${majors.size()}">
+       0
+      </b>
+     </div>
+     <div class="stat">
+      <span>
+       N&abreve;m &dstrok;ang quản l&yacute;
+      </span>
+      <br/>
+      <b>
+       2026
+      </b>
+     </div>
+    </div>
+    <div class="panel hero">
+     <div class="toolbar">
+      <div>
+       <h2 th:text="${form.id == null ? '➕ Th&ecirc;m chỉ ti&ecirc;u' : '✏️ Sửa chỉ ti&ecirc;u'}">
+        Th&ecirc;m chỉ ti&ecirc;u
+       </h2>
+       <div class="hint">
+        Kh&ocirc;ng nhập ID ng&agrave;nh/phương thức bằng số nữa &mdash; h&atilde;y chọn t&ecirc;n hiển thị.
+       </div>
+      </div>
+      <a class="btn muted" href="/admin/chitieu" th:if="${form.id != null}">
+       &larrhk; Hủy sửa
+      </a>
+     </div>
+     <form action="/admin/chitieu/save" class="grid" method="post">
+      <input name="chiTieuId" th:value="${form.id}" type="hidden"/>
+      <div class="field">
+       <label>
+        Ng&agrave;nh &dstrok;&agrave;o tạo *
+       </label>
+       <select name="nganhId" required="">
+        <option value="">
+         -- Chọn ng&agrave;nh --
+        </option>
+        <option th:each="x:${majors}" th:selected="${form.nganhId == x.nganh_id}" th:text="${x.ma_nganh+' - '+x.ten_nganh+' ('+x.khoa+')'}" th:value="${x.nganh_id}">
+        </option>
+       </select>
+      </div>
+      <div class="field">
+       <label>
+        Phương thức x&eacute;t tuyển *
+       </label>
+       <select name="phuongThucId" required="">
+        <option value="">
+         -- Chọn phương thức --
+        </option>
+        <option th:each="x:${methods}" th:selected="${form.methodId == x.phuong_thuc_id}" th:text="${x.ma_phuong_thuc+' - '+x.ten_phuong_thuc}" th:value="${x.phuong_thuc_id}">
+        </option>
+       </select>
+      </div>
+      <div class="field">
+       <label>
+        N&abreve;m tuyển sinh *
+       </label>
+       <input max="2100" min="2020" name="namHoc" required="" th:value="${form.year}" type="number"/>
+      </div>
+      <div class="field">
+       <label>
+        Số lượng chỉ ti&ecirc;u *
+       </label>
+       <input min="0" name="soLuong" required="" th:value="${form.quota}" type="number"/>
+      </div>
+      <div class="field">
+       <label>
+        &Dstrok;iểm s&agrave;n
+       </label>
+       <input max="30" min="0" name="diemSan" step="0.01" th:value="${form.floor}" type="number"/>
+      </div>
+      <div class="full">
+       <button class="btn primary">
+        💾
+        <span th:text="${form.id == null ? 'Th&ecirc;m chỉ ti&ecirc;u' : 'Lưu thay &dstrok;ổi'}">
+         Lưu
+        </span>
+       </button>
+      </div>
+     </form>
+    </div>
+    <div class="panel">
+     <div class="toolbar">
+      <div>
+       <h2>
+        Danh s&aacute;ch chỉ ti&ecirc;u
+       </h2>
+       <span class="hint">
+        Mỗi d&ograve;ng l&agrave; một cấu h&igrave;nh chỉ ti&ecirc;u thực tế.
+       </span>
+      </div>
+     </div>
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          STT
+         </th>
+         <th>
+          Ng&agrave;nh
+         </th>
+         <th>
+          Phương thức
+         </th>
+         <th>
+          N&abreve;m
+         </th>
+         <th>
+          Chỉ ti&ecirc;u
+         </th>
+         <th>
+          &Dstrok;iểm s&agrave;n
+         </th>
+         <th>
+          Thao t&aacute;c
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr th:each="x,iter:${items}">
+         <td th:text="${iter.index+1}">
+         </td>
+         <td>
+          <b th:text="${x.ma_nganh}">
+           CNTT
+          </b>
+          <br/>
+          <span class="hint" th:text="${x.ten_nganh}">
+           C&ocirc;ng nghệ th&ocirc;ng tin
+          </span>
+         </td>
+         <td>
+          <b th:text="${x.ma_phuong_thuc}">
+           PT200
+          </b>
+          <br/>
+          <span class="hint" th:text="${x.ten_phuong_thuc}">
+           X&eacute;t &dstrok;iểm thi
+          </span>
+         </td>
+         <td th:text="${x.namHoc}">
+         </td>
+         <td>
+          <b th:text="${x.soLuong}">
+           150
+          </b>
+         </td>
+         <td th:text="${x.diemSan}">
+          22
+         </td>
+         <td>
+          <div class="actions">
+           <a class="btn edit" th:href="@{'/admin/chitieu/edit/'+${x.chiTieuId}}">
+            ✏️ Sửa
+           </a>
+           <form method="post" onsubmit="return confirm('X&oacute;a chỉ ti&ecirc;u n&agrave;y?')" th:action="@{'/admin/chitieu/delete/'+${x.chiTieuId}}">
+            <button class="btn danger">
+             🗑 X&oacute;a
+            </button>
+           </form>
+          </div>
+         </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(items)}">
+         <td colspan="7" style="text-align:center;padding:30px">
+          Chưa c&oacute; chỉ ti&ecirc;u. H&atilde;y th&ecirc;m cấu h&igrave;nh &dstrok;ầu ti&ecirc;n.
+         </td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

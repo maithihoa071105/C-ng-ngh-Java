@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Quản l&yacute; t&agrave;i khoản
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-pages.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-shared.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="top">
+    <h1>
+     Quản l&yacute; t&agrave;i khoản
+    </h1>
+    <div>
+     👤
+     <b th:text="${session.currentUser.username}">
+      admin
+     </b>
+    </div>
+   </header>
+   <section class="content">
+    <div class="notice" th:if="${param.success}">
+     &checkmark; Dữ liệu &dstrok;&atilde; &dstrok;ược cập nhật v&agrave;o MySQL.
+    </div>
+    <div class="panel">
+     <h2>
+      Quản l&yacute; t&agrave;i khoản
+     </h2>
+     <form action="/admin/users/save" class="grid" method="post">
+      <input name="userId" type="hidden"/>
+      <div class="field">
+       <label>
+        Username
+       </label>
+       <input name="username" required=""/>
+      </div>
+      <div class="field">
+       <label>
+        Email
+       </label>
+       <input name="email" required="" type="email"/>
+      </div>
+      <div class="field">
+       <label>
+        &Dstrok;iện thoại
+       </label>
+       <input name="phone"/>
+      </div>
+      <div class="field">
+       <label>
+        Mật khẩu
+       </label>
+       <input name="rawPassword" type="password"/>
+      </div>
+      <div class="field">
+       <label>
+        Vai tr&ograve;
+       </label>
+       <select name="roleId">
+        <option value="1">
+         ADMIN
+        </option>
+        <option value="2">
+         STAFF
+        </option>
+        <option selected="" value="3">
+         USER
+        </option>
+       </select>
+      </div>
+      <div class="field">
+       <label>
+        Trạng th&aacute;i
+       </label>
+       <select name="status">
+        <option>
+         ACTIVE
+        </option>
+        <option>
+         LOCKED
+        </option>
+       </select>
+      </div>
+      <div class="full">
+       <button class="btn primary">
+        💾 Lưu
+       </button>
+      </div>
+     </form>
+    </div>
+    <div class="panel">
+     <div class="toolbar">
+      <h2>
+       Danh s&aacute;ch
+      </h2>
+     </div>
+     <table>
+      <thead>
+       <tr>
+        <th>
+         ID
+        </th>
+        <th>
+         Username
+        </th>
+        <th>
+         Email
+        </th>
+        <th>
+         &Dstrok;iện thoại
+        </th>
+        <th>
+         Role
+        </th>
+        <th>
+         Trạng th&aacute;i
+        </th>
+        <th>
+         Thao t&aacute;c
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,iter:${items}">
+        <td th:text="${iter.index + 1}">
+        </td>
+        <td th:text="${x.username}">
+        </td>
+        <td th:text="${x.email}">
+        </td>
+        <td th:text="${x.phone}">
+        </td>
+        <td th:text="${x.roleId}">
+        </td>
+        <td th:text="${x.status}">
+        </td>
+        <td class="actions">
+         <form method="post" th:action="@{'/admin/users/toggle/'+${x.userId}}">
+          <button class="btn muted">
+           Kh&oacute;a/Mở
+          </button>
+         </form>
+         <form method="post" th:action="@{'/admin/users/delete/'+${x.userId}}">
+          <button class="btn danger">
+           X&oacute;a
+          </button>
+         </form>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

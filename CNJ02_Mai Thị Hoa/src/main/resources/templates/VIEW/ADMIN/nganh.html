@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Quản l&yacute; ng&agrave;nh
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-pages.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-shared.css}"/>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="top">
+    <h1>
+     Quản l&yacute; ng&agrave;nh
+    </h1>
+    <div>
+     👤
+     <b th:text="${session.currentUser.username}">
+      admin
+     </b>
+    </div>
+   </header>
+   <section class="content">
+    <div class="notice" th:if="${param.success}">
+     &checkmark; Dữ liệu &dstrok;&atilde; &dstrok;ược cập nhật v&agrave;o MySQL.
+    </div>
+    <div class="panel">
+     <h2>
+      Quản l&yacute; ng&agrave;nh
+     </h2>
+     <form action="/admin/nganh/save" class="grid" method="post" th:object="${form}">
+      <input name="nganhId" th:value="${form.nganhId}" type="hidden"/>
+      <div class="field">
+       <label>
+        M&atilde; ng&agrave;nh
+       </label>
+       <input name="maNganh" required="" th:value="${form.maNganh}"/>
+      </div>
+      <div class="field">
+       <label>
+        T&ecirc;n ng&agrave;nh
+       </label>
+       <input name="tenNganh" required="" th:value="${form.tenNganh}"/>
+      </div>
+      <div class="field">
+       <label>
+        Khoa
+       </label>
+       <input name="khoa" required="" th:value="${form.khoa}"/>
+      </div>
+      <div class="field">
+       <label>
+        Trạng th&aacute;i
+       </label>
+       <select name="trangThai">
+        <option th:selected="${form.trangThai == 'DANG_TUYEN_SINH'}" value="DANG_TUYEN_SINH">
+         &Dstrok;ANG TUYỂN SINH
+        </option>
+        <option th:selected="${form.trangThai == 'NGUNG_TUYEN_SINH'}" value="NGUNG_TUYEN_SINH">
+         NGỪNG TUYỂN SINH
+        </option>
+       </select>
+      </div>
+      <div class="field full">
+       <label>
+        M&ocirc; tả
+       </label>
+       <textarea name="moTa" th:text="${form.moTa}"></textarea>
+      </div>
+      <div class="full">
+       <button class="btn primary">
+        💾 Lưu
+       </button>
+      </div>
+     </form>
+    </div>
+    <div class="panel">
+     <div class="toolbar">
+      <h2>
+       Danh s&aacute;ch
+      </h2>
+     </div>
+     <table>
+      <thead>
+       <tr>
+        <th>
+         ID
+        </th>
+        <th>
+         M&atilde;
+        </th>
+        <th>
+         T&ecirc;n ng&agrave;nh
+        </th>
+        <th>
+         Khoa
+        </th>
+        <th>
+         Trạng th&aacute;i
+        </th>
+        <th>
+         M&ocirc; tả
+        </th>
+        <th>
+         Thao t&aacute;c
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,iter:${items}">
+        <td th:text="${iter.index + 1}">
+        </td>
+        <td th:text="${x.maNganh}">
+        </td>
+        <td>
+         <span th:text="${x.tenNganh}">
+         </span>
+         <span style="color:#e11d48;font-weight:800" th:if="${x.maNganh == hotMajorCode}">
+          🔥 HOT
+         </span>
+        </td>
+        <td th:text="${x.khoa}">
+        </td>
+        <td th:text="${x.trangThai}">
+        </td>
+        <td th:text="${x.moTa}">
+        </td>
+        <td>
+         <div class="actions">
+          <a class="btn muted" th:href="@{'/admin/nganh/edit/'+${x.nganhId}}">
+           Sửa
+          </a>
+          <form method="post" th:action="@{'/admin/nganh/delete/'+${x.nganhId}}">
+           <button class="btn danger">
+            X&oacute;a
+           </button>
+          </form>
+         </div>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+

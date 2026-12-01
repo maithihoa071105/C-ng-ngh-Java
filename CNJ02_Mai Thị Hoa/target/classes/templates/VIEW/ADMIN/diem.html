@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   &Dstrok;iểm x&eacute;t tuyển
+  </title>
+  <link rel="stylesheet" th:href="@{/css/admin-original.css}"/>
+  <style>
+body {
+    background:#fff7fa;
+    color:#263044
+}
+.main {
+    margin-left:250px;
+    padding:28px;
+    max-width:1500px
+}
+.panel {
+    background:#fff;
+    border:1px solid #f5c2d8;
+    border-radius:18px;
+    padding:22px;
+    margin-bottom:18px;
+    box-shadow:0 7px 22px rgba(190,24,93,.06)
+}
+.page-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:-4px 0 22px
+}
+.page-head h1 {
+    margin:0;
+    color:#be185d;
+    font-size:28px
+}
+.user {
+    color:#475569
+}
+.table-wrap {
+    overflow:auto
+}
+table {
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    min-width:1000px
+}
+th,td {
+    padding:14px 13px;
+    border-bottom:1px solid #f3d9e4;
+    text-align:left;
+    vertical-align:middle
+}
+th {
+    background:#fff0f5;
+    color:#9f1239;
+    font-weight:700
+}
+th:first-child {
+    border-radius:12px 0 0 0
+}
+th:last-child {
+    border-radius:0 12px 0 0
+}
+.combo {
+    display:inline-flex;
+    padding:6px 10px;
+    border-radius:999px;
+    background:#fce7f3;
+    color:#be185d;
+    font-weight:800
+}
+.score-list {
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap
+}
+.score {
+    padding:7px 9px;
+    border:1px solid #f4c5d9;
+    background:#fff7fa;
+    border-radius:9px;
+    white-space:nowrap
+}
+.score b {
+    color:#be185d
+}
+.total {
+    font-size:18px;
+    font-weight:800;
+    color:#be185d
+}
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    border-radius:9px;
+    padding:8px 12px;
+    text-decoration:none;
+    font-weight:700
+}
+.view {
+    background:#fff0f7;
+    color:#be185d
+}
+.empty {
+    text-align:center;
+    padding:36px;
+    color:#64748b
+}
+@media(max-width:900px) {
+    .main {
+        margin-left:0;
+        padding:16px
+    }
+    .page-head h1 {
+        font-size:24px
+    }
+}
+  </style>
+ </head>
+ <body>
+  <div th:replace="~{VIEW/COMMON/admin-shell :: sidebar}">
+  </div>
+  <main class="main">
+   <header class="page-head">
+    <h1>
+     📊 &Dstrok;iểm x&eacute;t tuyển
+    </h1>
+    <div class="user">
+     👤
+     <b th:text="${session.currentUser.username}">
+      canbo
+     </b>
+    </div>
+   </header>
+   <div class="alert alert-success" th:if="${param.success}">
+    &checkmark; &Dstrok;&atilde; cập nhật.
+   </div>
+   <div class="alert alert-danger" th:if="${param.error}">
+    ⚠ Kh&ocirc;ng thể xử l&yacute;.
+   </div>
+   <section class="panel">
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th style="width:70px">
+         STT
+        </th>
+        <th style="width:100px">
+         Hồ sơ
+        </th>
+        <th style="width:190px">
+         Th&iacute; sinh
+        </th>
+        <th style="width:110px">
+         Tổ hợp
+        </th>
+        <th>
+         &Dstrok;iểm c&aacute;c m&ocirc;n
+        </th>
+        <th style="width:120px">
+         Tổng &dstrok;iểm
+        </th>
+        <th style="width:150px">
+         Thao t&aacute;c
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr th:each="x,iter : ${items}">
+        <td th:text="${iter.index + 1}">
+         1
+        </td>
+        <td>
+         <b th:text="${'HS' + x.hoSoId}">
+          HS1
+         </b>
+        </td>
+        <td th:text="${x.hoTen}">
+         Mai Thị Hoa
+        </td>
+        <td>
+         <span class="combo" th:text="${#strings.isEmpty(x.toHop) ? '&mdash;' : x.toHop}">
+          A00
+         </span>
+        </td>
+        <td>
+         <div class="score-list">
+          <span class="score" th:each="s : ${x.scores}">
+           <span th:text="${s.tenMon}">
+            To&aacute;n
+           </span>
+           <b th:text="${s.diemSo}">
+            8.5
+           </b>
+          </span>
+         </div>
+        </td>
+        <td>
+         <span class="total" th:text="${#numbers.formatDecimal(x.total,1,2)}">
+          23.50
+         </span>
+        </td>
+        <td>
+         <a class="btn view" th:href="@{'/admin/duyet-ho-so/' + ${x.hoSoId}}">
+          👁 Xem hồ sơ
+         </a>
+        </td>
+       </tr>
+       <tr th:if="${#lists.isEmpty(items)}">
+        <td class="empty" colspan="7">
+         Chưa c&oacute; &dstrok;iểm.
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </body>
+</html>
+
